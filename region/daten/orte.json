@@ -12,8 +12,8 @@
     ],
     "hinweis": "Die Miniatur fasst die fünf Segel zu zwei Spitzen zusammen. Der Anleger ist im 400-m-Raster nur teilweise erfasst.",
     "anker": [
-      41,
-      41
+      110,
+      79
     ]
   },
   {
@@ -29,8 +29,8 @@
     ],
     "hinweis": "Die runde Kanzel ist im Modell eckig und bündig mit dem Schaft. Um Platz für das Segeldach des Canada Place zu lassen, rückt der Turm eine Noppe nach Osten.",
     "anker": [
-      42,
-      42
+      111,
+      80
     ]
   },
   {
@@ -45,8 +45,8 @@
       "https://www.scienceworld.ca/mediakit/"
     ],
     "anker": [
-      43,
-      45
+      112,
+      83
     ]
   },
   {
@@ -61,8 +61,8 @@
       "https://www.bcplace.com/faqs/"
     ],
     "anker": [
-      41,
-      44
+      110,
+      82
     ]
   },
   {
@@ -77,8 +77,8 @@
       "https://www.destinationvancouver.com/things-to-do/listings/brockton-point-lighthouse"
     ],
     "anker": [
-      39,
-      38
+      108,
+      76
     ],
     "hinweis": "Die Spitze der Landzunge ist im 400-m-Raster zu schmal. Der schlanke Turm rückt auf die östlichste erhaltene Uferzelle im Park."
   },
@@ -94,8 +94,8 @@
       "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=9677&pid=0"
     ],
     "anker": [
-      13,
-      28
+      82,
+      66
     ]
   },
   {
@@ -110,8 +110,8 @@
       "https://moa.ubc.ca/about-moa/"
     ],
     "anker": [
-      15,
-      46
+      84,
+      84
     ]
   },
   {
@@ -127,8 +127,8 @@
       "https://www.cnv.org/-/media/City-of-North-Vancouver/Documents/About-the-City/Current_State_of_The_Shipyards_Report_-_June_2026.pdf#page=20"
     ],
     "anker": [
-      47,
-      34
+      116,
+      72
     ]
   },
   {
@@ -144,8 +144,8 @@
     ],
     "hinweis": "Die Koordinate bezeichnet den Flughafen als Ganzes. Bahnen und Terminal sind zu einem Symbol zusammengezogen.",
     "anker": [
-      29,
-      67
+      98,
+      105
     ]
   },
   {
@@ -160,8 +160,8 @@
       "https://vancouver.ca/news-calendar/city-hall-architecture.aspx"
     ],
     "anker": [
-      41,
-      48
+      110,
+      86
     ]
   },
   {
@@ -178,8 +178,8 @@
     ],
     "hinweis": "Als Bezugspunkt dient der dokumentierte Fotostandort am Teich im Innenhof.",
     "anker": [
-      77,
-      43
+      146,
+      81
     ]
   }
 ]

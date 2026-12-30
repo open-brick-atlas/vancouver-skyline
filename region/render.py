@@ -1,21 +1,9 @@
-r"""Reproduzierbares Studiobild aus den Außenmaßen des Reliefs, Blender 4.3 mit Cycles.
+r"""Zwei Ansichten des maßstäblichen Modells mit Blender 4.3 und Cycles.
 
-Beide Ansichten verwenden dieselbe Kameraposition für alle Höhenvarianten.
-Eingabe jeweils aus bauen.vorschau. Für den identischen Rahmen der Totalen
-die größte Variante übergeben. Alle sechs Bilder vom Projektstamm aus erzeugen:
-
-ausgabe=$(mktemp -d)
-for slug in 1x 2-5x 5x; do
-    python3 region/bauen.py "$ausgabe/$slug" --variante "$slug"
-done
-for slug in 1x 2-5x 5x; do
-    blender -b -t 4 --factory-startup --python-exit-code 1 -P region/render.py -- \
-        "$ausgabe/$slug/ansicht.json" "region/bilder/$slug-insel.jpg" \
-        --breite 1296 --samples 16 --rahmen "$ausgabe/5x/ansicht.json"
-    blender -b -t 4 --factory-startup --python-exit-code 1 -P region/render.py -- \
-        "$ausgabe/$slug/ansicht.json" "region/bilder/$slug-detail.jpg" \
-        --breite 1296 --samples 16 --detail
-done
+Zum Rendern muss der Ausgabepfad ausgabe/region noch frei sein.
+python3 region/bauen.py ausgabe/region
+blender -b -t 4 --factory-startup --python-exit-code 1 -P region/render.py -- ausgabe/region/ansicht.json region/bilder/1x-insel.jpg --breite 1800 --samples 14 --winkel 50 --azimut 6
+blender -b -t 4 --factory-startup --python-exit-code 1 -P region/render.py -- ausgabe/region/ansicht.json region/bilder/1x-detail.jpg --breite 1500 --samples 18 --detail
 
 Eingabe in Noppen und Plattenhöhen. X nach Osten, Y nach Süden, Z nach oben.
 Je Teil [x, y, z, Breite, Tiefe, Höhe, "#rrggbb", Elementnummer].
@@ -218,7 +206,7 @@ def main():
                          help="Bildmitte und Bildbreite in Noppen, Aufnahme im Format 3:2")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     if args.detail:
-        args.ausschnitt = (44, 38, 39)
+        args.ausschnitt = (113, 76, 39)
     if args.winkel is None:
         args.winkel = 12.5 if args.ausschnitt else 28
     if args.azimut is None:

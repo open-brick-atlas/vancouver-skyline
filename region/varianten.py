@@ -1,9 +1,9 @@
-"""Die öffentlichen Bauvarianten aus einem gemeinsamen Küsten- und Höhenraster erzeugen."""
+"""Öffentliche 1×-Fassung aus Küste und Geländehöhen erzeugen."""
 
 import argparse
 import re
 from pathlib import Path
-from shutil import copyfile, copytree
+from shutil import copyfile
 
 import bauen as b
 from bauhilfe import html_erstellen, seiten
@@ -30,13 +30,13 @@ def kennzahlen(plan, modell):
         "seiten": len(seiten(plan)),
         "gipfel1_name": "Crown Mountain", "gipfel1": platten[x, y],
         "gipfel2_name": "Mount Seymour", "gipfel2": platten[gipfel["Mount Seymour"]],
-        "profil_gipfel": 39-y,
+        "profil_gipfel": 77-y,
         "orte": len(modell["orte"]),
         "iou": b.META["iou"],
         "kueste": len(kueste),
         "buendig": sum(platten[p] == 0 for p in kueste),
         "mae": sum(abs(h - platten[p] * stufe * 10) for p, h in dm.items()) / (10 * len(dm)),
-        "profil_dm": [dm.get((x, i)) for i in range(39, -1, -1)],
+        "profil_dm": [dm.get((x, i)) for i in range(77, 37, -1)],
         "engstellen": len(modell["gesamt"]["punkte"]),
         "max_abtrennbar": modell["gesamt"]["max_abtrennbar"],
         **modell["kosten"],
@@ -57,7 +57,9 @@ def erzeugen(ziel, revision=None):
         lagen, orte = b.gestalte(stufe)
         plan = b.baue(lagen, stufe=stufe)
         modell = b.vorschau(plan, orte)
-        info = {"slug": slug, **kennzahlen(plan, modell)}
+        info = {"slug": slug, **kennzahlen(plan, modell),
+                "csv": sorted(k for k in b.export(plan) if k.endswith(".csv")),
+                "sockel": modell["sockel"]["unten"]["ueberbrueckt"]}
         varianten.append(info)
         ordner = ziel / "modell" / slug
         for name, inhalt in b.export(plan).items():
@@ -77,7 +79,20 @@ def erzeugen(ziel, revision=None):
     schreiben(ziel / "varianten.json", daten)
     if revision:
         schreiben(ziel / "version.txt", revision + "\n")
-    copytree(b.HIER / "bilder", ziel / "bilder")
+    (ziel / "bilder").mkdir()
+    for bild in (b.HIER / "bilder").glob("1x-*.jpg"):
+        copyfile(bild, ziel / "bilder" / bild.name)
+    # Früher verteilte Bauhilfen nicht stillschweigend einem anderen Plan zuordnen.
+    for alt in ("2-5x", "5x"):
+        for art in ("modell", "bauhilfe"):
+            schreiben(ziel / art / alt / "index.html",
+                      '<!doctype html><html lang="de"><meta charset="utf-8">'
+                      '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                      '<title>Archiv · Open Brick Atlas</title><main style="font:18px/1.6 system-ui;max-width:38em;margin:8% auto;padding:1em">'
+                      '<h1>Früherer Entwurf</h1><p>Diese Bauhöhe ist archiviert. '
+                      'Teilelisten und Bauschritte lassen sich nicht mit dem aktuellen Modell kombinieren.</p>'
+                      '<a href="../../">Zum Modell mit Höhenfaktor 1×</a> · '
+                      '<a href="https://github.com/open-brick-atlas/vancouver-skyline/tree/ae6609e39d11deea6d575934f98cda7ecb7ec0cb">Früherer Projektstand</a></main></html>')
     for datei in ("LICENSE", "LICENSES.md"):
         copyfile(b.HIER.parent / datei, ziel / datei)
 

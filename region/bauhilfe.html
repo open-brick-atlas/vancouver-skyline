@@ -2,7 +2,7 @@
 <html lang="de">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vancouver · Bauhilfe __LABEL__</title>
+<title>Metro Vancouver · Bauhilfe __LABEL__</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#103c35;background:#f7f7f1;font:16px/1.45 system-ui,sans-serif}
 main{width:min(1200px,96%);margin:0 auto;padding:20px 10px}
@@ -18,7 +18,7 @@ select{max-width:100%;min-width:0}button:disabled{opacity:.35}button:focus-visib
 nav button{min-width:45px;padding:8px;background:#105d78;color:#fff;font-size:14px;min-height:44px}
 .bar{flex:1;min-width:0}.bar label{font-size:14px;font-weight:600;white-space:nowrap}input{min-width:50px;flex:1}
 .top{margin:14px 0}.top p{margin-top:5px}.heading{flex-wrap:wrap;margin-bottom:8px;gap:4px}
-#overview{width:100px;height:110px;flex-shrink:0}
+#overview{width:125px;height:87.5px;flex-shrink:0}
 #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:16px}
 article{min-width:0;background:#fffefa;border:1px solid #d6d9cd;border-radius:13px;padding:16px}
 .chart{width:100%;aspect-ratio:1.55;display:block;background:#f5f7f3;border-radius:8px}
@@ -29,7 +29,7 @@ article.single .chart{aspect-ratio:2.55}
 .swatch{width:19px;height:19px;flex-shrink:0;border:1px solid #103c3555;border-radius:4px}
 footer{overflow-wrap:anywhere;padding:16px 0;color:#465f60;font-size:14px}a{color:#105d78}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:680px){main{padding:14px 5px}h1{font-size:34px}h2{font-size:23px}h3{font-size:16px}
-nav, .bar{gap:7px}nav select{width:100%}#overview{width:80px;height:88px}article{padding:10px}article.single .chart{aspect-ratio:1.35}.top p{font-size:14px}}
+nav, .bar{gap:7px}nav select{width:100%}#overview{width:125px;height:87.5px}article{padding:10px}article.single .chart{aspect-ratio:1.35}.top p{font-size:14px}}
 
 aside{border-left:3px solid #b7511c;padding:7px 14px;margin-top:12px;font-size:14px;background:#fff9eb}
 aside strong{color:#843713}aside p{margin:3px 0}
@@ -43,11 +43,6 @@ nav select{appearance:none;padding-right:2.1em;background:#fffdf7 url("data:imag
 .seitenmenue a:hover,.seitenmenue a:focus-visible{background:#deedf0;color:#103c35}
 @media(max-width:450px){.seitenmenue{gap:4px}.seitenmenue a{font-size:14px;padding:8px 9px}}
 @media(max-width:355px){.seitenmenue a{font-size:13px;padding:8px 5px}}
-.varianten{display:flex;gap:6px;align-items:center;font-size:14px;margin:10px 0}
-.varianten a{padding:9px 14px;border:1px solid #91ada3;border-radius:20px;text-decoration:none}
-.varianten [aria-current]{background:#105d78;color:#fff;border-color:#105d78}
-.varianten a:hover,.varianten a:focus-visible{background:#deedf0;color:#103c35}
-.varianten span{margin-right:5px}
 @media(max-width:380px){.varianten a{padding:9px 12px}.varianten span{margin-right:0}h1{font-size:28px}}
 .top>div{min-width:0;overflow-wrap:anywhere}
 header{flex-wrap:wrap}
@@ -59,20 +54,15 @@ header{flex-wrap:wrap}
 </style>
 <main>
 <div class="seitenmenue" role="navigation" aria-label="Ansicht wechseln">
-  <a href="../../#__SLUG__">Höhenvergleich</a>
+  <a href="../../">Übersicht</a>
   <a href="../../modell/__SLUG__/">3D-Modell</a>
   <a href="../__SLUG__/" aria-current="page">Bauhilfe</a>
 </div>
 <header>
-  <div><div class="eyebrow">Open Brick Atlas · Bauhilfe</div><h1>Vancouver · __LABEL__</h1></div>
+  <div><div class="eyebrow">Open Brick Atlas · Bauhilfe</div><h1>Metro Vancouver · __LABEL__</h1></div>
   <div class="small" id="counts"></div>
 </header>
-<div class="varianten" role="navigation" aria-label="Bauvariante wählen">
-  <span>Geländehöhe</span>
-  <a href="../1x/">1×</a>
-  <a href="../2-5x/">2,5×</a>
-  <a href="../5x/">5×</a>
-</div>
+
 <aside aria-label="Maßstab und Stabilität">
   <strong>__NOPPE__ m je Noppe · __PLATTE__ m je Platte</strong>
   <p>__HINWEIS__</p>
@@ -95,7 +85,7 @@ header{flex-wrap:wrap}
 <div id="cards"></div>
 <footer>
 <p>Die farbigen Teile kommen neu hinzu. Grau zeigt den bisherigen Aufbau. Wähle eine Materialzeile, um die Einbauposition zu vergrößern. Ein zweiter Klick zeigt wieder den ganzen Ausschnitt.</p>
-<p style="margin:8px 0">Draufsicht mit Norden oben. Spalte und Reihe beginnen bei 1 an der Nordwestecke des geografischen Rasters. Die Karte umfasst 80 Spalten und 80 Reihen. Die Reihen 81 bis 88 tragen den Schriftzug VANCOUVER. Angaben in Noppen.</p>
+<p style="margin:8px 0">Draufsicht mit Norden oben. Spalte und Reihe beginnen bei 1 an der Nordwestecke des geografischen Rasters. Die Karte umfasst 240 Spalten und 160 Reihen. Die Reihen 161 bis 168 tragen den Schriftzug METRO VANCOUVER. Angaben in Noppen.</p>
 <p><a href="https://github.com/open-brick-atlas/vancouver-skyline/tree/__REVISION__/region">Modell</a> · Karte 1 ∶ 50.000 · Höhe __LABEL__ · Vergrößerte Bauwerke · <a href="https://github.com/open-brick-atlas/vancouver-skyline/blob/__REVISION__/LICENSES.md">Quellen und Lizenzen</a></p>
 <p id="source"></p><details><summary>Programmcode unter MIT</summary><pre>__LIZENZ__</pre></details>
 </footer></main>
@@ -103,10 +93,9 @@ header{flex-wrap:wrap}
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-document.querySelector('.varianten a[href="../__SLUG__/"]').setAttribute('aria-current','page');
 const {pages,plan,risk}=JSON.parse($('data').textContent),steps=plan.pages,parts=plan.parts;
 const rows=steps.flatMap(s=>s.items.map(a=>[...a,s.s]));
-const width=80,depth=88;
+const width=240,depth=168;
 // Die farbige Übersicht bleibt über alle Bauschritte gleich.
 const overview=document.createElement('canvas');
 overview.width=width*4;overview.height=depth*4;

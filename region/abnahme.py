@@ -32,11 +32,17 @@ def pruefe(ziel):
         blick = [item for seite in plan["pages"] for item in seite["items"]]
         assert len(blick) == v["teile"]
         mit_nummern = Counter(item[0] for item in blick)
-        with (ordner / "pick-a-brick.csv").open(newline="", encoding="utf-8") as f:
-            liste = list(csv.DictReader(f))
-        assert len(liste) == len(mit_nummern)
-        assert {row["elementId"]: int(row["quantity"]) for row in liste} == mit_nummern
-        assert all(1 <= n <= 999 for n in mit_nummern.values())
+        pakete = sorted(ort.name for ort in ordner.glob("pick-a-brick*.csv"))
+        assert pakete == v["csv"] and len(pakete) == 2
+        bestellt = Counter()
+        for name in pakete:
+            with (ordner / name).open(newline="", encoding="utf-8") as f:
+                liste = list(csv.DictReader(f))
+            ids = {row["elementId"]: int(row["quantity"]) for row in liste}
+            assert 0 < len(liste) == len(ids) <= 200
+            assert all(1 <= n <= 999 for n in ids.values())
+            bestellt.update(ids)
+        assert bestellt == mit_nummern
         # Die äußeren Farben und jede belegte Zelle unabhängig vom Verlegeplan prüfen.
         lagen, _ = b.gestalte(stufe)
         ist = [{} for _ in lagen]

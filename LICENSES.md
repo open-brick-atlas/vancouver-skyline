@@ -8,7 +8,11 @@
 
 ## Geodaten
 
-[Methodik und Quellen](https://github.com/open-brick-atlas/vancouver-skyline/blob/main/region/GEO.md) beschreiben die Umprojektion, Mittelung, Vereinfachung der Ufer und Farbzuordnung. Originaladressen und Prüfsummen stehen im [Datenverzeichnis](https://github.com/open-brick-atlas/vancouver-skyline/tree/main/region/daten) unter `geo.json` in `meta.quellen`. Für die drei Gipfel und die elf Bauwerke dokumentieren `gipfel.json` und `orte.json` die Einzelquellen. Die Standortangaben in `positionen.json` sind daraus projiziert.
+[Gebietsgrenze der Provinz British Columbia](https://github.com/open-brick-atlas/vancouver-skyline/blob/main/region/GRENZE.md) · [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61)
+
+Contains information licensed under the Open Government Licence – British Columbia.
+
+[Methodik und Quellen](https://github.com/open-brick-atlas/vancouver-skyline/blob/main/region/GEO.md) beschreiben die Umprojektion, Mittelung, Vereinfachung der Ufer und Farbzuordnung. Originaladressen und Prüfsummen stehen im [Datenverzeichnis](https://github.com/open-brick-atlas/vancouver-skyline/tree/main/region/daten) unter `geo.json` in `meta.quellen`. Für die vier Gipfel und die elf Bauwerke dokumentieren `gipfel.json` und `orte.json` die Einzelquellen. Die Standortangaben in `positionen.json` sind daraus projiziert.
 
 Einzelne Koordinaten der Bauwerke entstammen Ortsseiten von Mapcarta, unter anderem mit Daten von [© OpenStreetMap-Mitwirkenden](https://www.openstreetmap.org/copyright) ([ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)), GeoNames und Wikidata. Die [Standorte](https://github.com/open-brick-atlas/vancouver-skyline/blob/main/region/daten/orte.json) und [projizierten Punkte](https://github.com/open-brick-atlas/vancouver-skyline/blob/main/region/daten/positionen.json) sind separat abrufbar. Die Küstenmaske stammt aus WorldCover.
 

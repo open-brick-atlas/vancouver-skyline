@@ -30,66 +30,38 @@ def teste(browser, ziel, breite):
     p.route("**/*", lokal)
     infos = json.loads((ziel / "varianten.json").read_bytes())
     p.goto(basis)
-    assert p.inner_text("h1") == "Vancouver"
-    assert [v["slug"] for v in infos] == ["1x", "2-5x", "5x"]
-    assert [v["stufe"] for v in infos] == [160, 64, 32]
-    assert p.evaluate("data") == infos
-    assert p.evaluate("document.querySelector('.scroll').scrollWidth <= document.querySelector('.scroll').clientWidth")
-    assert len({v["iou"] for v in infos}) == 1
-    assert all(v["profil_dm"] == infos[0]["profil_dm"] for v in infos)
-    assert p.locator("#factors button").all_text_contents() == ["1×", "2,5×", "5×"]
-    for v in infos:
-        slug = v["slug"]
-        p.click(f'#factors [data-slug="{slug}"]')
-        assert p.get_attribute("#right", "src") == f"bilder/{slug}-insel.jpg"
-        assert p.locator("#comparison").is_hidden() == (slug == "1x")
-        assert p.text_content("#peakLabel") == v["gipfel1_name"]
-        assert len(v["profil_dm"]) == 40
-        assert p.evaluate("!/(NaN|Infinity)/.test($('profil').innerHTML)")
-        p.click('#zoom [data-mode="detail"]')
-        assert p.get_attribute("#right", "src") == f"bilder/{slug}-detail.jpg"
-        assert p.url == basis + "#" + slug + "/detail"
-        assert p.get_attribute("#openGuide", "href") == f"bauhilfe/{slug}/"
-        assert p.get_attribute("#openModel", "href") == f"modell/{slug}/"
-        assert p.inner_text("#peak") == f'{v["gipfel1"]} Platten'
-        assert p.inner_text("#rock") == f'{v["gipfel2"]} Platten'
-        p.wait_for_function("[...document.querySelectorAll('#pics img')].every(i => i.naturalWidth>0)")
+    assert len(infos) == 1
+    v = infos[0]
+    assert (v["slug"], v["stufe"], v["label"]) == ("1x", 160, "1×")
+    assert p.get_attribute("#openGuide", "href") == "bauhilfe/1x/"
+    assert p.get_attribute("#openModel", "href") == "modell/1x/"
+    assert p.locator("#teile a[download]").count() == len(v["csv"])+1
+    for name in v["csv"]:
+        assert (ziel / "modell/1x" / name).is_file()
+    for button in ("#detail", "#full"):
+        p.click(button)
+        p.wait_for_function("document.querySelector('#photo').naturalWidth>0")
         assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        p.click("#left" if slug == "1x" else "#right")
-        assert p.get_attribute("#zoomed", "src") == basis + f"bilder/{slug}-detail.jpg"
-        p.click("#close")
-        p.click("#openModel")
-        p.wait_for_selector("#facts")
-        assert p.url == basis + f"modell/{slug}/"
-        assert p.evaluate("M.stufe") == v["stufe"]
-        assert p.evaluate("M.orte.length") == v["orte"]
-        assert p.evaluate("M.teile.length") == v["teile"]
-        x, y = next(g["zelle"] for g in p.evaluate("M.gipfel") if g["name"] == v["gipfel1_name"])
-        probe = {(i, j): round(m * 10) for i, j, _, _, m in p.evaluate("M.relief")}
-        assert v["profil_dm"] == [
-            probe.get((x, y + v["profil_gipfel"] - n)) for n in range(40)
-        ]
-        p.click("#weakest")
-        if v["max_abtrennbar"]:
-            p.wait_for_selector('[data-weak="true"][aria-pressed="true"]')
-            assert p.url.startswith(basis + f"bauhilfe/{slug}/#schritt-")
-        else:
-            assert p.url == basis + f"bauhilfe/{slug}/"
-        assert p.evaluate("pages.length") == v["seiten"]
-        assert p.evaluate("plan") == json.loads((ziel / "modell" / slug / "plan.json").read_bytes())
-        assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        assert p.evaluate("[width,depth]") == [80, 88]
-        assert "ESA WorldCover project 2021" in p.inner_text("#source")
-        assert "Copernicus WorldDEM-30" in p.inner_text("#source")
-        p.click("#prev" if p.locator("#next").is_disabled() else "#next")
-        assert not p.locator("[data-weak]").count()
-        if v["max_abtrennbar"]:
-            p.click("#risk")
-            p.wait_for_selector('[data-weak="true"][aria-pressed="true"]')
-        p.get_by_role("link", name="Höhenvergleich", exact=True).click()
-        p.wait_for_selector("#factors button")
-        assert p.url == basis + "#" + slug
-        assert p.inner_text('#factors [aria-pressed="true"]') == v["label"]
+    p.click("#openModel")
+    p.wait_for_selector("#facts")
+    assert p.url == basis + "modell/1x/"
+    assert p.evaluate("M.stufe===160 && M.faktor===1 && M.meter===400")
+    assert p.evaluate("M.teile.length") == v["teile"]
+    p.click("#weakest")
+    p.wait_for_selector('[data-weak="true"][aria-pressed="true"]')
+    assert p.url.startswith(basis + "bauhilfe/1x/#schritt-")
+    assert p.evaluate("pages.length") == v["seiten"]
+    assert p.evaluate("plan") == json.loads((ziel / "modell/1x/plan.json").read_bytes())
+    assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    p.click("#next")
+    assert not p.locator("[data-weak]").count()
+    p.click("#risk")
+    p.wait_for_selector('[data-weak="true"][aria-pressed="true"]')
+    p.get_by_role("link", name="Übersicht", exact=True).click()
+    p.wait_for_selector("#photo")
+    for alt in ("modell/2-5x", "bauhilfe/5x"):
+        p.goto(basis+alt+"/")
+        assert p.inner_text("h1") == "Früherer Entwurf"
     assert not fehler, fehler
     print("Navigation · Breite", breite, "Pixel · OK")
     p.close()

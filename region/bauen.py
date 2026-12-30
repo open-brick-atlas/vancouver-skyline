@@ -17,9 +17,10 @@ DATEN = HIER / "daten"
 if (HIER.parents[1] / "skyline-toolset" / "skyline").is_dir():
     sys.path.append(str(HIER.parents[1] / "skyline-toolset"))
 import skyline
-from skyline import baufolge, bestand, entwurf, kosten, stabilitaet, verbund
+from skyline import massstab, baufolge, bestand, entwurf, kosten, stabilitaet, verbund
 
 CREDIT = (
+    "Contains information licensed under the Open Government Licence – British Columbia. · "
     "Standorte u. a. via Mapcarta · © OpenStreetMap-Mitwirkende, "
     "https://www.openstreetmap.org/copyright · "
     "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence "
@@ -48,6 +49,9 @@ def lade(name):
     return bestand.lesen(DATEN / f"{name}.json")
 
 
+GRENZE = lade("grenze")
+GEBIET = {(x, y) for y, row in enumerate(GRENZE["maske"])
+          for x, c in enumerate(row) if c == "1"}
 GEO = lade("geo")
 META = GEO["meta"]
 B, T = META["breite"], META["tiefe"] + 8
@@ -73,9 +77,9 @@ ZELLEN = [(x, y) for y in range(T) for x in range(B)]
 BASIS = 2
 MEER = BASIS + 1
 # LDraw: 20 LDU Noppenabstand, 8 LDU je Plattenhöhe.
-STUFE = META["meter"] * 8 // 20
+STUFE = massstab.plattenstufe(META["meter"])
 # Feste Slugs für die stabilen URLs. In der Höhe mit ganzen Metern rechnen.
-STUFEN = {"1x": STUFE, "2-5x": STUFE * 2 // 5, "5x": STUFE // 5}
+STUFEN = {"1x": STUFE}
 PAGES = "https://open-brick-atlas.github.io/vancouver-skyline/"
 
 
@@ -96,7 +100,7 @@ def oberflaeche(x, y):
 
 
 def hoehen_dm():
-    """Land und hoch gelegene Wasserflächen in dm. Drei Gipfel statt Zellmittel."""
+    """Land und hoch gelegene Wasserflächen in dm. Vier Gipfel statt Zellmittel."""
     result = {(x, y): GEO["dm"][y][x]
               for y in range(META["tiefe"]) for x in range(B) if GEO["land"][y][x]}
     for ort in lade("gipfel"):
@@ -111,7 +115,7 @@ def relief(stufe=STUFE):
     """Die erste Landplatte liegt bündig mit dem Wasser. Halbe Stufen aufrunden."""
     if stufe not in STUFEN.values():
         raise ValueError("Unbekannte Plattenhöhe")
-    return {p: 1 + (h + 5 * stufe) // (10 * stufe) for p, h in hoehen_dm().items()}
+    return {p: 1 + massstab.lagen_ueber_meer(h, META["meter"]) for p, h in hoehen_dm().items()}
 
 
 def unterbau(boden):
@@ -177,13 +181,13 @@ def gestalte(stufe=STUFE):
             for i in range(x, x + b)
             for j in range(y, y + t)
         }
-        lagen.append(("Pazifik" if z == BASIS else "Küstensockel", punkte))
+        lagen.append(("Sockeldecke" if z == BASIS else "Küstensockel", punkte))
     for z in range(1, max(boden.values()) + 1):
         feld = {p: (oberflaeche(*p) if h == z else "A") for p, h in boden.items() if h >= z}
         lagen.append((f"Relief · {(z - 1) * stufe} m", feld))
 
     # Dieselbe physische Bezugsebene auch für Land unterhalb der ersten halben Stufe.
-    lagen[BASIS][1].update(dict.fromkeys(sockelflaeche(boden) - boden.keys(), "M"))
+    lagen[BASIS][1].update(dict.fromkeys(GEBIET - boden.keys(), "M"))
     lagen[BASIS][1].update(schild())
     orte = []
     for ort, formen in architektur(boden):
@@ -285,11 +289,11 @@ def baue(lagen, *, stufe=STUFE):
     stapel = []
     for grund, deck in baufolge.verriegeln(*sockel, lose=6):
         if grund:
-            schritte(stapel, "Pazifik", 2)
+            schritte(stapel, "Sockeldecke", 2)
             stapel = []
             schritte(grund, "Küstensockel", 1)
         stapel.append(deck)
-    schritte(stapel, "Pazifik", 2)
+    schritte(stapel, "Sockeldecke", 2)
 
     # Das Relief einschließlich des Höhenausgleichs bleibt ein eigener Bauabschnitt.
     landschaft = [(name, feld.copy()) for name, feld in lagen]
@@ -319,7 +323,7 @@ def baue(lagen, *, stufe=STUFE):
             if (
                 len(belegung) != len(feld)
                 or set(belegung) != feld.keys()
-                or any((e, min(b, t), max(b, t)) not in FORMEN["M"] for e, x, y, b, t in platten)
+                or any((e, min(b, t), max(b, t)) not in FORMEN["M" if z == 1 else "A"] for e, x, y, b, t in platten)
             ):
                 raise ValueError(f"Sockel für Lage {z} neu prüfen")
         else:
@@ -384,7 +388,7 @@ def vorschau(plan, orte):
             "teile": basis["teile"],
             "punkte": basis["engstellen"],
         },
-        "name": "Vancouver",
+        "name": "Metro Vancouver",
         "mass": [max(v) - min(v) + 1 for v in zip(*sockelflaeche(boden))],
         "basis": BASIS,
         "fliesen": list(FLIESEN),
@@ -394,7 +398,7 @@ def vorschau(plan, orte):
         "stufe": stufe,
         "faktor": STUFE / stufe,
         "ldr": dateien["vancouver.ldr"],
-        "csv": dateien["pick-a-brick.csv"],
+        "pakete": {k: v for k, v in dateien.items() if k.endswith(".csv")},
         "schritte": [s["s"] for s in plan["pages"] for _ in s["items"]],
         "teile": [
             [x, y, z - HOEHE[eid], b, t, HOEHE[eid], KATALOG[eid][2], eid]
@@ -404,7 +408,8 @@ def vorschau(plan, orte):
         "orte": orte,
         "quelle": CREDIT,
         "kueste": GEO["kueste"],
-        "note": f"32 × 32 km bei 1 ∶ 50.000. Höhenfaktor {faktor_text(stufe)}. "
+        "grenze": GRENZE["linie"],
+        "note": f"96 × 64 km bei 1 ∶ 50.000. Höhenfaktor {faktor_text(stufe)}. "
         f"Eine Platte entspricht {stufe} m. Die Höhen sind auf die nächste Platte gerundet. "
         "Die vergrößerten Bauwerke stehen auf nahen Landnoppen. Blaugrau markiert höher "
         "gelegene Wasserflächen, Dunkelgrün Wald und Hellgrau Siedlungen sowie Felskörper.",
@@ -417,13 +422,14 @@ def kompakt(obj):
 
 def export(plan):
     """Der kompakte Plan braucht keine wiederholten Listen der Standardnoppen."""
+    massstab.pruefe(plan)
     gesamt = bestand.summen(bestand.bedarf(plan))
     stufe = plan["massstab"]["meter_pro_platte"]
     skala = "1:50000"
     if stufe != STUFE:
         skala += f" horizontal, {STUFE / stufe:g}x vertical"
     kopf = (
-        "0 Vancouver - Open Brick Atlas\n0 Name: vancouver.ldr\n0 Author: Open Brick Atlas\n0 !LDRAW_ORG Unofficial_Model\n0 !LICENSE Design CC BY 4.0, WorldCover CC BY 4.0 - see LICENSES.md\n"
+        "0 Metro Vancouver - Open Brick Atlas\n0 Name: vancouver.ldr\n0 Author: Open Brick Atlas\n0 !LDRAW_ORG Unofficial_Model\n0 !LICENSE Design CC BY 4.0, WorldCover CC BY 4.0 - see LICENSES.md\n"
         f"0 // 400 m/stud, {stufe} m/plate above layer 3, {skala}, overscale landmarks\n0 // "
         + CREDIT
         + "\n"
@@ -452,10 +458,7 @@ def ansicht(modell, slug, revision=None, *, web=False):
     if modell["stufe"] != stufe:
         raise ValueError("Modell und URL haben unterschiedliche Höhenmaßstäbe")
     basis = "../../" if web else PAGES
-    wahl = []
-    for key, wert in STUFEN.items():
-        aktiv = ' aria-current="page"' if key == slug else ""
-        wahl.append(f'<a href="{basis}modell/{key}/"{aktiv}>{faktor_text(wert)}</a>')
+    wahl = '<span class="massinfo">1× · 1 ∶ 50.000</span>'
     html = (HIER / "ansicht.html").read_text(encoding="utf-8")
     if revision:
         repo = "https://github.com/open-brick-atlas/vancouver-skyline"
@@ -463,7 +466,7 @@ def ansicht(modell, slug, revision=None, *, web=False):
             html = html.replace(f"{repo}/{link}/main/", f"{repo}/{link}/{revision}/")
     for marker, wert in {
         "__BASIS__": basis, "__SLUG__": slug, "__FAKTOR__": faktor_text(stufe),
-        "__WAHL__": "".join(wahl), "__STUFE__": str(stufe),
+        "__WAHL__": wahl, "__STUFE__": str(stufe),
     }.items():
         if marker not in html:
             raise ValueError(f"Platzhalter fehlt: {marker}")
