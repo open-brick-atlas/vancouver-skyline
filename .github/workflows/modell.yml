@@ -1,0 +1,86 @@
+name: Vancouver-Modell
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  modell:
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.12', '3.13']
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          repository: open-brick-atlas/skyline-toolset
+          ref: d2cce7979455be92cc698fb4b0c79d7282f5e848
+          path: .ci/skyline-toolset
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Kartenrelief, Noppenverbund und zugehörige Bestellliste prüfen
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.ci/skyline-toolset
+        run: |
+          python3 -m pip install ".ci/skyline-toolset[mechanik]" pyproj==3.8.0
+          python3 region/projektion.py --check
+          python3 -m unittest discover -s region -v
+          python3 region/varianten.py _site --revision "$GITHUB_SHA"
+          bash region/pruefen.sh _site
+          python3 region/bauen.py ausgabe/region --revision "$GITHUB_SHA"
+          cmp ausgabe/region/plan.json _site/modell/1x/plan.json
+          python3 region/abnahme.py _site
+      - name: Ansicht, alle Bauschritte und beide Downloads im Browser testen
+        if: matrix.python == '3.12'
+        run: |
+          python3 -m pip install playwright==1.62.0
+          python3 -m playwright install --only-shell chromium
+          python3 region/auswahl_test.py _site
+          python3 region/ansicht_test.py _site/modell/*/index.html
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.python == '3.12'
+        with:
+          name: Vancouver-Skyline
+          path: |
+            ausgabe/region/Vancouver-Skyline.html
+            _site/
+            LICENSE
+            LICENSES.md
+            region/GEO.md
+            README.md
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4.0.0
+        if: matrix.python == '3.12' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        with:
+          path: _site
+
+  pages:
+    needs: modell
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - name: 3D-Ansicht veröffentlichen
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vancouver · Bauhilfe __LABEL__</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#103c35;background:#f7f7f1;font:16px/1.45 system-ui,sans-serif}
+main{width:min(1200px,96%);margin:0 auto;padding:20px 10px}
+header,nav,.top,.heading,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1,h2,h3,p{margin:0}h1{font:42px/1.1 Georgia,serif;letter-spacing:-.03em}
+h2{font:28px/1.15 Georgia,serif}h3{font-size:17px}
+small,.small{font-size:14px;color:#465f60}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:650;color:#a64120}
+header{padding-bottom:14px;border-bottom:1px solid #c8d0ca}
+nav{margin:15px auto;flex-wrap:wrap}
+select,button,input{font:inherit;color:inherit;accent-color:#105d78}
+select,button{padding:10px 12px;border:1px solid #b7c8c0;background:#fffdf7;border-radius:8px;cursor:pointer}
+select{max-width:100%;min-width:0}button:disabled{opacity:.35}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #cd531a;outline-offset:3px}
+nav button{min-width:45px;padding:8px;background:#105d78;color:#fff;font-size:14px;min-height:44px}
+.bar{flex:1;min-width:0}.bar label{font-size:14px;font-weight:600;white-space:nowrap}input{min-width:50px;flex:1}
+.top{margin:14px 0}.top p{margin-top:5px}.heading{flex-wrap:wrap;margin-bottom:8px;gap:4px}
+#overview{width:100px;height:110px;flex-shrink:0}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:16px}
+article{min-width:0;background:#fffefa;border:1px solid #d6d9cd;border-radius:13px;padding:16px}
+.chart{width:100%;aspect-ratio:1.55;display:block;background:#f5f7f3;border-radius:8px}
+article.single .chart{aspect-ratio:2.55}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(243px,100%),1fr));gap:5px;margin-top:12px}
+.list button{display:flex;gap:9px;align-items:center;text-align:left;background:#fffefa;border:1px solid #e3e5dc;font-size:14px;padding:7px;line-height:1.4}
+.list button[aria-pressed=true]{background:#fff0d9;border-color:#da6419}
+.swatch{width:19px;height:19px;flex-shrink:0;border:1px solid #103c3555;border-radius:4px}
+footer{overflow-wrap:anywhere;padding:16px 0;color:#465f60;font-size:14px}a{color:#105d78}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:680px){main{padding:14px 5px}h1{font-size:34px}h2{font-size:23px}h3{font-size:16px}
+nav, .bar{gap:7px}nav select{width:100%}#overview{width:80px;height:88px}article{padding:10px}article.single .chart{aspect-ratio:1.35}.top p{font-size:14px}}
+
+aside{border-left:3px solid #b7511c;padding:7px 14px;margin-top:12px;font-size:14px;background:#fff9eb}
+aside strong{color:#843713}aside p{margin:3px 0}
+nav .bar{flex-wrap:wrap;min-width:min(100%,300px)}
+nav select{appearance:none;padding-right:2.1em;background:#fffdf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23113c43' stroke-width='2'/%3E%3C/svg%3E") right 10px center / 16px no-repeat}
+@media(max-width:480px){nav .bar label{width:100%;order:1;text-align:center}nav input{width:100%;flex-basis:0}.top{align-items:flex-start}}
+
+.seitenmenue{display:flex;align-items:center;justify-content:center;gap:clamp(5px,2vw,22px);margin:0 auto 8px;padding:4px 0}
+.seitenmenue a{text-decoration:none;color:#315b57;padding:8px 11px;font-size:14px;font-weight:600;line-height:1.35;border-radius:22px;white-space:nowrap;letter-spacing:normal}
+.seitenmenue a[aria-current]{background:#103c35;color:#fff}
+.seitenmenue a:hover,.seitenmenue a:focus-visible{background:#deedf0;color:#103c35}
+@media(max-width:450px){.seitenmenue{gap:4px}.seitenmenue a{font-size:14px;padding:8px 9px}}
+@media(max-width:355px){.seitenmenue a{font-size:13px;padding:8px 5px}}
+.varianten{display:flex;gap:6px;align-items:center;font-size:14px;margin:10px 0}
+.varianten a{padding:9px 14px;border:1px solid #91ada3;border-radius:20px;text-decoration:none}
+.varianten [aria-current]{background:#105d78;color:#fff;border-color:#105d78}
+.varianten a:hover,.varianten a:focus-visible{background:#deedf0;color:#103c35}
+.varianten span{margin-right:5px}
+@media(max-width:380px){.varianten a{padding:9px 12px}.varianten span{margin-right:0}h1{font-size:28px}}
+.top>div{min-width:0;overflow-wrap:anywhere}
+header{flex-wrap:wrap}
+#overview{border-radius:8px}
+@media(max-width:680px){
+  header{gap:4px}
+  header .small{width:100%}
+}
+</style>
+<main>
+<div class="seitenmenue" role="navigation" aria-label="Ansicht wechseln">
+  <a href="../../#__SLUG__">Höhenvergleich</a>
+  <a href="../../modell/__SLUG__/">3D-Modell</a>
+  <a href="../__SLUG__/" aria-current="page">Bauhilfe</a>
+</div>
+<header>
+  <div><div class="eyebrow">Open Brick Atlas · Bauhilfe</div><h1>Vancouver · __LABEL__</h1></div>
+  <div class="small" id="counts"></div>
+</header>
+<div class="varianten" role="navigation" aria-label="Bauvariante wählen">
+  <span>Geländehöhe</span>
+  <a href="../1x/">1×</a>
+  <a href="../2-5x/">2,5×</a>
+  <a href="../5x/">5×</a>
+</div>
+<aside aria-label="Maßstab und Stabilität">
+  <strong>__NOPPE__ m je Noppe · __PLATTE__ m je Platte</strong>
+  <p>__HINWEIS__</p>
+  <p>Probebau und Prüfung der Teileverfügbarkeit stehen aus.</p>
+</aside>
+<noscript>Bitte aktiviere JavaScript, um die Bauanleitung anzuzeigen.</noscript>
+<nav aria-label="Bauplan">
+  <select id="jump" aria-label="Bauabschnitt"></select>
+  <div class="bar">
+    <button id="prev" aria-label="Vorige Seite">Zurück</button>
+    <input id="pos" type="range" min="1" value="1" aria-label="Seite wählen">
+    <label for="pos" id="page" aria-live="polite"></label>
+    <button id="next" aria-label="Nächste Seite">Weiter</button>
+  </div>
+</nav>
+<section class="top">
+  <div><h2 id="title"></h2><p id="guide"></p></div>
+  <canvas id="overview" aria-label="Lage des Ausschnitts im Gesamtmodell" role="img"></canvas>
+</section>
+<div id="cards"></div>
+<footer>
+<p>Die farbigen Teile kommen neu hinzu. Grau zeigt den bisherigen Aufbau. Wähle eine Materialzeile, um die Einbauposition zu vergrößern. Ein zweiter Klick zeigt wieder den ganzen Ausschnitt.</p>
+<p style="margin:8px 0">Draufsicht mit Norden oben. Spalte und Reihe beginnen bei 1 an der Nordwestecke des geografischen Rasters. Die Karte umfasst 80 Spalten und 80 Reihen. Die Reihen 81 bis 88 tragen den Schriftzug VANCOUVER. Angaben in Noppen.</p>
+<p><a href="https://github.com/open-brick-atlas/vancouver-skyline/tree/__REVISION__/region">Modell</a> · Karte 1 ∶ 50.000 · Höhe __LABEL__ · Vergrößerte Bauwerke · <a href="https://github.com/open-brick-atlas/vancouver-skyline/blob/__REVISION__/LICENSES.md">Quellen und Lizenzen</a></p>
+<p id="source"></p><details><summary>Programmcode unter MIT</summary><pre>__LIZENZ__</pre></details>
+</footer></main>
+<script type="application/json" id="data">__DATEN__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+document.querySelector('.varianten a[href="../__SLUG__/"]').setAttribute('aria-current','page');
+const {pages,plan,risk}=JSON.parse($('data').textContent),steps=plan.pages,parts=plan.parts;
+const rows=steps.flatMap(s=>s.items.map(a=>[...a,s.s]));
+const width=80,depth=88;
+// Die farbige Übersicht bleibt über alle Bauschritte gleich.
+const overview=document.createElement('canvas');
+overview.width=width*4;overview.height=depth*4;
+const mapContext=overview.getContext('2d');
+for(const [e,x,y,b,d] of rows.slice().sort((a,b)=>a[5]-b[5])){
+  mapContext.fillStyle=parts[e][2];
+  mapContext.fillRect(x*4,y*4,b*4,d*4);
+}
+const name=s=>steps[s-1].name.replace('.0 m',' m');
+function section(group){
+  const first=name(group[0]);
+  if(steps[group[0]-1].items[0][5]===1)return 'Sockel';
+  if(group.length===2&&first!==name(group[1]))return first+' und '+name(group[1]).split(' · ').at(-1);
+  return first;
+}
+const ranges=new Map();
+for(const [i,g] of pages.entries()){
+  const label=section(g);
+  if(!ranges.has(label))ranges.set(label,i);
+}
+for(const [label,i] of ranges)$('jump').add(new Option((i+1)+' · '+label,i));
+$('pos').max=pages.length;
+$('source').textContent='Open Brick Atlas / uwarring82 · CC BY 4.0 · '+plan.credit;
+if(!plan.credit.includes('ESA WorldCover project')){
+  $('source').append(' · © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium · CC BY 4.0 · DOI 10.5281/zenodo.7254221');
+}
+$('counts').textContent=pages.length+' Seiten · '+steps.length+' Schritte · '+rows.length.toLocaleString('de-DE')+' Teile';
+const box=a=>[Math.min(...a.map(q=>q[1])),Math.min(...a.map(q=>q[2])),Math.max(...a.map(q=>q[1]+q[3])),Math.max(...a.map(q=>q[2]+q[4]))];
+function context(c){
+  let w=c.clientWidth,h=c.clientHeight;
+  const r=Math.min(3,Math.max(2,devicePixelRatio));
+  c.width=Math.round(w*r);c.height=Math.round(h*r);
+  const ctx=c.getContext('2d');ctx.scale(r,r);
+  return [ctx,w,h];
+}
+function map(b){
+  const [ctx,w,h]=context($('overview')),k=Math.min((w-8)/width,(h-8)/depth);
+  ctx.translate((w-k*width)/2,(h-k*depth)/2);
+  ctx.drawImage(overview,0,0,width*k,depth*k);
+  ctx.fillStyle='#fffefa33';ctx.fillRect(0,0,width*k,depth*k);
+  for(const [ink,line] of [['white',4],['#bc3d0a',2]]){
+    ctx.strokeStyle=ink;ctx.lineWidth=line;
+    ctx.strokeRect(b[0]*k-2,b[1]*k-2,(b[2]-b[0])*k+4,(b[3]-b[1])*k+4);
+  }
+}
+function draw(c,s,scope,focus){
+  const [ctx,w,h]=context(c);
+  const [x0,y0,x1,y1]=focus===null?scope:box([steps[s-1].items[focus]]);
+  const k=Math.min((w-52)/(x1-x0+2),(h-38)/(y1-y0+2),58),xc=(x0+x1)/2,yc=(y0+y1)/2;
+  const ox=w/2+9-k*xc,oy=h/2+7-k*yc;
+  const xStart=Math.floor((27-ox)/k),xStop=Math.ceil((w-ox)/k),yStart=Math.floor((21-oy)/k),yStop=Math.ceil((h-oy)/k);
+  ctx.fillStyle='#617879';ctx.font='11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+  const skip=[1,2,5,10,20,50].find(t=>k*t>=23)||100;
+  for(let x=Math.max(0,xStart);x<Math.min(width,xStop);x++){const a=ox+(x+.5)*k;if(a>=38&&a<=w-11&&!((x+1)%skip))ctx.fillText(x+1,a,11);}
+  for(let y=Math.max(0,yStart);y<Math.min(depth,yStop);y++){const a=oy+(y+.5)*k;if(a>=28&&a<=h-7&&!((y+1)%skip))ctx.fillText(y+1,13,a);}
+  ctx.save();ctx.beginPath();ctx.rect(27,21,w-27,h-21);ctx.clip();
+  ctx.translate(ox,oy);ctx.scale(k,k);
+  ctx.strokeStyle='#d9e3dd';ctx.lineWidth=.65/k;
+  for(let x=Math.max(0,xStart);x<Math.min(width,xStop);x++){
+    ctx.beginPath();ctx.moveTo(x,Math.max(0,yStart));ctx.lineTo(x,Math.min(depth,yStop));ctx.stroke();
+  }
+  for(let y=Math.max(0,yStart);y<Math.min(depth,yStop);y++){
+    ctx.beginPath();ctx.moveTo(Math.max(0,xStart),y);ctx.lineTo(Math.min(width,xStop),y);ctx.stroke();
+  }
+  const visible=rows.filter(([,x,y,b,d,z,n])=>n<=s&&x+b>=xStart&&x<=xStop&&y+d>=yStart&&y<=yStop);
+  for(const [e,x,y,b,d,z,n] of visible){
+    let active=n===s,chosen=focus===null||steps[s-1].items[focus][1]===x&&steps[s-1].items[focus][2]===y;
+    ctx.fillStyle=active&&chosen?parts[e][2]:['#c9d4d0','#d3d9d4','#c4cecd'][z%3];
+    ctx.fillRect(x,y,b,d);
+    ctx.strokeStyle=active&&chosen?'#df6c26':'#788682';ctx.lineWidth=Math.min(.18,(active?1.8:.65)/k);
+    ctx.strokeRect(x,y,b,d);
+    if(k>7&&!parts[e][0].startsWith('Tile')){
+      ctx.strokeStyle=active&&chosen?(parts[e][2]==='#f4f4f4'?'#585f5c80':'#ffffffe0'):'#61786c70';ctx.lineWidth=.85/k;
+      for(let i=x;i<x+b;i++)for(let j=y;j<y+d;j++){
+        ctx.beginPath();ctx.arc(i+.5,j+.5,.295,0,Math.PI*2);ctx.stroke();
+      }
+    }
+  }
+  ctx.restore();
+}
+let index=0,paint=[];
+function show(i){
+  index=Math.max(0,Math.min(pages.length-1,i));
+  const group=pages[index],label=section(group),items=group.flatMap(s=>steps[s-1].items);
+  const scope=box(items);
+  $('title').textContent=label;
+  $('guide').textContent=label==='Sockel'?'Zuerst A auslegen, dann mit B verbinden. Auf einer ebenen, festen Unterlage bauen.':
+    group.length===2?'Erst die Teile in A setzen, dann die in B.':'Alle farbig markierten Teile dieses Schritts einsetzen.';
+  $('prev').disabled=!index;$('next').disabled=index===pages.length-1;$('pos').value=index+1;
+  $('jump').value=ranges.get(label);$('page').textContent='Seite '+(index+1)+' / '+pages.length;
+  $('cards').replaceChildren();paint=[()=>map(scope)];
+  for(const [k,s] of group.entries()){
+    const data=steps[s-1].items,grouped=group.length===2,card=document.createElement('article');
+    let t='Schritt '+s;
+    if(grouped)t=(k?'B':'A')+' · '+t;
+    if(label==='Sockel')t+=k?' · Verbinden':' · Auslegen';
+    if(grouped&&name(s).startsWith('Relief · '))t+=' · '+name(s).split(' · ').at(-1);
+    if(!grouped)card.className='single';
+    card.innerHTML='<div class="heading"><h3></h3><span class="small"></span></div><canvas class="chart" role="img"></canvas><div class="list"></div>';
+    card.querySelector('h3').textContent=t;
+    card.querySelector('.small').textContent=data.length+(data.length===1?' Teil':' Teile');
+    const chart=card.querySelector('canvas'),list=card.querySelector('.list');
+    chart.setAttribute('aria-label',t+' in Draufsicht');
+    let focus=null;const render=()=>draw(chart,s,scope,focus);paint.push(render);
+    for(const [j,[e,x,y,b,d,z]] of data.entries()){
+      const [type,,ink]=parts[e],brick=type.startsWith('Brick'),tile=type.startsWith('Tile');
+      const entry=document.createElement('button');entry.setAttribute('aria-pressed','false');
+      entry.innerHTML='<span class="swatch"></span><span><b></b><br><span class="small"></span></span>';
+      entry.querySelector('.swatch').style.background=ink;
+      entry.querySelector('b').textContent=(tile?'Fliese':brick?'Stein':'Platte')+' '+b+' × '+d+' · '+e;
+      entry.querySelector('.small').textContent='Spalte '+(x+1)+' · Reihe '+(y+1)+' · Lage '+(brick?(z-2)+'–':'')+z;
+      if(risk&&s===risk.s&&j===risk.index){
+        entry.dataset.weak='true';
+        entry.querySelector('b').textContent+=' · '+risk.ort;
+      }
+      entry.onclick=()=>{
+        focus=j===focus?null:j;
+        Array.from(list.children).forEach((el,k)=>el.setAttribute('aria-pressed',String(k===focus)));
+        render();
+      };
+      list.append(entry);
+    }
+    $('cards').append(card);
+  }
+  paint.forEach(f=>f());
+}
+function remember(){
+  const target='#schritt-'+pages[index][0];
+  if(location.hash!==target)history.replaceState(null,'',target);
+}
+function move(i){
+  show(i);
+  remember();
+}
+$('next').onclick=()=>move(index+1);
+$('prev').onclick=()=>move(index-1);
+$('pos').oninput=e=>show(+e.target.value-1);
+$('pos').onchange=remember;
+$('jump').onchange=e=>move(+e.target.value);
+document.onkeydown=e=>{
+  if(e.target.matches('select,input'))return;
+  if(e.key==='ArrowRight')move(index+1);
+  if(e.key==='ArrowLeft')move(index-1);
+};
+window.onresize=()=>paint.forEach(f=>f());
+function deepLink(){
+  if(risk&&location.hash==='#risiko')history.replaceState(null,'',$('risk').hash);
+  const step=Number(/^#schritt-([0-9]+)$/.exec(location.hash)?.[1]);
+  const page=pages.findIndex(g=>g.includes(step));
+  show(page>=0?page:0);
+  if(risk&&step===risk.s)document.querySelector('[data-weak="true"]')?.click();
+}
+if(risk)$('risk').onclick=e=>{
+  e.preventDefault();
+  history.replaceState(null,'',$('risk').hash);
+  deepLink();
+  $('title').scrollIntoView({block:'start'});
+};
+window.addEventListener('hashchange',deepLink);
+deepLink();
+</script>
+</html>

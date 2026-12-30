@@ -1,0 +1,29 @@
+[
+  {
+    "name": "Crown Mountain",
+    "lat": 49.410066,
+    "lon": -123.092022,
+    "zelle": [45, 7],
+    "meter": 1504,
+    "quelle": "https://www.peakbagger.com/peak.aspx?pid=881",
+    "name_quelle": "https://apps.gov.bc.ca/pub/bcgnws/names/35182.html"
+  },
+  {
+    "name": "Grouse Mountain",
+    "lat": 49.386138,
+    "lon": -123.076554,
+    "zelle": [48, 14],
+    "meter": 1231,
+    "quelle": "https://www.peakbagger.com/peak.aspx?pid=882",
+    "name_quelle": "https://apps.gov.bc.ca/pub/bcgnws/names/3278.html"
+  },
+  {
+    "name": "Mount Seymour",
+    "lat": 49.393416,
+    "lon": -122.944575,
+    "zelle": [72, 12],
+    "meter": 1449,
+    "quelle": "https://www.peakbagger.com/peak.aspx?pid=884",
+    "name_quelle": "https://apps.gov.bc.ca/pub/bcgnws/names/15303.html"
+  }
+]
