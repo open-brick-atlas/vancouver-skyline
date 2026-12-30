@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+_site/
+ausgabe/
+.ci/
+.venv/

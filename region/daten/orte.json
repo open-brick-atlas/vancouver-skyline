@@ -1,0 +1,185 @@
+[
+  {
+    "id": "canada-place",
+    "name": "Canada Place",
+    "lat": 49.28854,
+    "lon": -123.11114,
+    "ort": "Burrard Inlet · Waterfront",
+    "merkmale": "Fünf weiße Segel gaben dem kanadischen Pavillon der Expo 86 seine Silhouette. Über dem blaugrauen Fensterband der Miniatur deuten gestaffelte weiße Platten das gespannte Dach an.",
+    "quellen": [
+      "https://mapcarta.com/28406026",
+      "https://www.canada.ca/en/news/archive/2010/07/canada-place-begins-work-replace-iconic-sails-549719.html"
+    ],
+    "hinweis": "Die Miniatur fasst die fünf Segel zu zwei Spitzen zusammen. Der Anleger ist im 400-m-Raster nur teilweise erfasst.",
+    "anker": [
+      41,
+      41
+    ]
+  },
+  {
+    "id": "harbour-centre",
+    "name": "Harbour Centre",
+    "lat": 49.28474,
+    "lon": -123.11211,
+    "ort": "Downtown Vancouver",
+    "merkmale": "Die Aussichtsebene des Vancouver Lookout liegt rund 168 Meter über der Straße. Ein dunkler Fensterkranz und eine helle Spitze schließen den gestreiften Hochhausturm ab.",
+    "quellen": [
+      "https://mapcarta.com/28406024",
+      "https://vancouverlookout.com/about"
+    ],
+    "hinweis": "Die runde Kanzel ist im Modell eckig und bündig mit dem Schaft. Um Platz für das Segeldach des Canada Place zu lassen, rückt der Turm eine Noppe nach Osten.",
+    "anker": [
+      42,
+      42
+    ]
+  },
+  {
+    "id": "science-world",
+    "name": "Science World",
+    "lat": 49.27345,
+    "lon": -123.10366,
+    "ort": "False Creek · East Basin",
+    "merkmale": "Die geodätische Kuppel blieb von der Expo 86 erhalten. Auf dem blaugrauen Sockel verjüngen sich die hellen Schichten der Miniatur zur Spitze hin.",
+    "quellen": [
+      "https://mapcarta.com/27550112",
+      "https://www.scienceworld.ca/mediakit/"
+    ],
+    "anker": [
+      43,
+      45
+    ]
+  },
+  {
+    "id": "bc-place",
+    "name": "BC Place",
+    "lat": 49.27671,
+    "lon": -123.11201,
+    "ort": "Downtown · False Creek",
+    "merkmale": "Die Mitte des Stadiondachs lässt sich öffnen. Zwischen vier angedeuteten Masten gibt der weiße Dachring den Blick auf das grüne Spielfeld frei.",
+    "quellen": [
+      "https://mapcarta.com/26207744",
+      "https://www.bcplace.com/faqs/"
+    ],
+    "anker": [
+      41,
+      44
+    ]
+  },
+  {
+    "id": "brockton-point",
+    "name": "Brockton Point Lighthouse",
+    "lat": 49.30089,
+    "lon": -123.117,
+    "ort": "Stanley Park",
+    "merkmale": "Am östlichen Rand des Stanley Park steht der viereckige Leuchtturm. Ein breites rotes Band unterbricht den weißen Schaft. Eine gelbe Platte markiert das Licht.",
+    "quellen": [
+      "https://mapcarta.com/31565246",
+      "https://www.destinationvancouver.com/things-to-do/listings/brockton-point-lighthouse"
+    ],
+    "anker": [
+      39,
+      38
+    ],
+    "hinweis": "Die Spitze der Landzunge ist im 400-m-Raster zu schmal. Der schlanke Turm rückt auf die östlichste erhaltene Uferzelle im Park."
+  },
+  {
+    "id": "point-atkinson",
+    "name": "Point Atkinson Lighthouse",
+    "lat": 49.33039,
+    "lon": -123.26459,
+    "ort": "West Vancouver · Lighthouse Park",
+    "merkmale": "Der sechseckige Betonturm von 1912 steht am Rand des Lighthouse Park. Im Modell verjüngt sich der weiße Turm über dem grauen Fels und trägt eine dunkle Galerie und eine rote Haube.",
+    "quellen": [
+      "https://mapcarta.com/30318944",
+      "https://www.historicplaces.ca/en/rep-reg/place-lieu.aspx?id=9677&pid=0"
+    ],
+    "anker": [
+      13,
+      28
+    ]
+  },
+  {
+    "id": "moa",
+    "name": "Museum of Anthropology",
+    "lat": 49.26947,
+    "lon": -123.25936,
+    "ort": "University of British Columbia · Point Grey",
+    "merkmale": "Arthur Ericksons Museumsbau verbindet Beton und Glas. Die Miniatur setzt die hohe Great Hall mit blaugrauen Fenstern zwischen hellen Pfeilern vom flachen Seitenflügel ab.",
+    "quellen": [
+      "https://mapcarta.com/32805358",
+      "https://moa.ubc.ca/about-moa/"
+    ],
+    "anker": [
+      15,
+      46
+    ]
+  },
+  {
+    "id": "lonsdale-quay",
+    "name": "Lonsdale Quay Market",
+    "lat": 49.31039,
+    "lon": -123.08192,
+    "ort": "North Vancouver · Lower Lonsdale",
+    "merkmale": "Der Markt am SeaBus-Anleger liegt am Nordufer des Burrard Inlet. Ein roter Abschluss am kleinen Aussichtsturm erinnert an das weithin sichtbare Q.",
+    "quellen": [
+      "https://mapcarta.com/W384926388",
+      "https://lonsdalequay.com/",
+      "https://www.cnv.org/-/media/City-of-North-Vancouver/Documents/About-the-City/Current_State_of_The_Shipyards_Report_-_June_2026.pdf#page=20"
+    ],
+    "anker": [
+      47,
+      34
+    ]
+  },
+  {
+    "id": "yvr",
+    "name": "Vancouver International Airport",
+    "lat": 49.1925,
+    "lon": -123.1792,
+    "ort": "Richmond · Sea Island",
+    "merkmale": "Zwei parallele Start- und Landebahnen verlaufen auf Sea Island von West nach Ost. Der schmale helle Terminalbau liegt dazwischen. Am Turm markiert ein dunkles Band die verglaste Kanzel.",
+    "quellen": [
+      "https://mapcarta.com/Vancouver_International_Airport",
+      "https://www.yvr.ca/-/media/yvr/pdfs/about-yvr/yvr-report-and-action-plan.pdf#page=25"
+    ],
+    "hinweis": "Die Koordinate bezeichnet den Flughafen als Ganzes. Bahnen und Terminal sind zu einem Symbol zusammengezogen.",
+    "anker": [
+      29,
+      67
+    ]
+  },
+  {
+    "id": "city-hall",
+    "name": "Vancouver City Hall",
+    "lat": 49.26089,
+    "lon": -123.11396,
+    "ort": "Mount Pleasant · Cambie Street",
+    "merkmale": "Das 1936 eröffnete Rathaus verbindet die vertikalen Linien des Art déco mit horizontalen Fensterbändern. Über dem breiten Sockel erhebt sich ein abgestufter Uhrturm.",
+    "quellen": [
+      "https://mapcarta.com/W121175909",
+      "https://vancouver.ca/news-calendar/city-hall-architecture.aspx"
+    ],
+    "anker": [
+      41,
+      48
+    ]
+  },
+  {
+    "id": "sfu",
+    "name": "Academic Quadrangle",
+    "lat": 49.278908,
+    "lon": -122.916825,
+    "ort": "Simon Fraser University · Burnaby Mountain",
+    "merkmale": "Auf dem Campus am Burnaby Mountain rahmen vier Gebäudeflügel einen Innenhof. Von oben sieht man zwischen den grauen Riegeln den blaugrauen Teich.",
+    "quellen": [
+      "https://commons.wikimedia.org/wiki/File:SFU_AQ_Pond.jpg",
+      "https://www.sfu.ca/information-systems/services/webcam/live-burnaby-campus-webcams.html",
+      "https://www.sfu.ca/fs/campus-maps/directory-of-buildings/academic-quadrangle.html"
+    ],
+    "hinweis": "Als Bezugspunkt dient der dokumentierte Fotostandort am Teich im Innenhof.",
+    "anker": [
+      77,
+      43
+    ]
+  }
+]
