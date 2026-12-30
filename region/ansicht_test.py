@@ -39,21 +39,32 @@ def bauwerke(p, seiten):
     assert p.locator("#layers").is_hidden() and p.locator("#backToMap").is_visible()
     p.click("#top")
     p.click("#out")
-    p.wait_for_function("projection.u===1 && view.zoom<1")
-    # Ein leerer Bildpunkt mit ausgeblendeter Sockelplatte darf kein Teil liefern.
-    assert p.evaluate("""() => {
+    # Nach dem Klick ist view.zoom bereits geändert, projection gehört
+    # bis zum nächsten requestAnimationFrame noch zur vorigen Ansicht.
+    p.wait_for_function("""() => !request && !motion && isolated && projection.u===1 &&
+        view.zoom<1 && Math.abs(projection.k - project().k)<1e-8""")
+    # Prüfe die freie Fläche unmittelbar neben dem Bauwerk. Der sichtbare
+    # Rand muss keine komplette halbe Noppe breit sein.
+    probe = p.evaluate("""() => {
+        let leer=0, dach=0;
         for(const [x,y,z,w,d] of parts){
             if(z!==0)continue;
             for(let j=y;j<y+d;j++)for(let i=x;i<x+w;i++){
-                if(surface[j*W+i]!==-1)continue;
                 const [u,v]=projection.at(i+.5,j+.5,0);
-                if(u>0&&u<projection.w&&v>0&&v<projection.h){
-                    inspect(u,v);return $('detail').hidden;
-                }
+                const r=projection.k*.4;
+                if(u+r<=0 || v+r<=0 || u-r>=projection.w || v-r>=projection.h)continue;
+                const hit=surface[j*W+i]!==-1;
+                const px=(Math.max(0,u-r)+Math.min(projection.w,u+r))/2;
+                const py=(Math.max(0,v-r)+Math.min(projection.h,v+r))/2;
+                inspect(px,py);
+                if(!$('detail').hidden !== hit)return {fehler:[i,j,px,py,hit]};
+                if(hit)dach++;else leer++;
             }
         }
-        return false;
+        $('detail').hidden=true;
+        return {leer,dach};
     }""")
+    assert probe.get("leer", 0) > 0 and probe.get("dach", 0) > 0, probe
     p.click("#backToMap")
     assert p.locator("#solo").get_attribute("aria-pressed") == "false"
     assert p.locator("#scale").is_visible()
