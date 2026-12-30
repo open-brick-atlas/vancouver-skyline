@@ -3,7 +3,10 @@
     "name": "Crown Mountain",
     "lat": 49.410066,
     "lon": -123.092022,
-    "zelle": [45, 7],
+    "zelle": [
+      114,
+      45
+    ],
     "meter": 1504,
     "quelle": "https://www.peakbagger.com/peak.aspx?pid=881",
     "name_quelle": "https://apps.gov.bc.ca/pub/bcgnws/names/35182.html"
@@ -12,7 +15,10 @@
     "name": "Grouse Mountain",
     "lat": 49.386138,
     "lon": -123.076554,
-    "zelle": [48, 14],
+    "zelle": [
+      117,
+      52
+    ],
     "meter": 1231,
     "quelle": "https://www.peakbagger.com/peak.aspx?pid=882",
     "name_quelle": "https://apps.gov.bc.ca/pub/bcgnws/names/3278.html"
@@ -21,9 +27,24 @@
     "name": "Mount Seymour",
     "lat": 49.393416,
     "lon": -122.944575,
-    "zelle": [72, 12],
+    "zelle": [
+      141,
+      50
+    ],
     "meter": 1449,
     "quelle": "https://www.peakbagger.com/peak.aspx?pid=884",
     "name_quelle": "https://apps.gov.bc.ca/pub/bcgnws/names/15303.html"
+  },
+  {
+    "name": "Middle Finger",
+    "lat": 49.516143,
+    "lon": -122.705058,
+    "zelle": [
+      184,
+      15
+    ],
+    "meter": 1890,
+    "quelle": "https://www.blg.com/-/media/Legacy-News-And-Publications/Documents/David-Crerar-the-advocate-dec-2017.pdf#page=6",
+    "name_quelle": "https://www.peakbagger.com/peak.aspx?pid=79059"
   }
 ]

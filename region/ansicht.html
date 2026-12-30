@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f7f1">
-<title>Vancouver · 3D-Modell · __FAKTOR__ · Open Brick Atlas</title>
-<meta name="description" content="Vancouver als drehbares Modell aus Klemmbausteinen. Erkunde die Küstenlinie, das Relief, die Bauwerke und die einzelnen Bauschritte.">
-<meta property="og:title" content="Vancouver · __FAKTOR__ · Open Brick Atlas">
+<title>Metro Vancouver · 3D-Modell · __FAKTOR__ · Open Brick Atlas</title>
+<meta name="description" content="Metro Vancouver als drehbares Modell aus Klemmbausteinen. Erkunde die Küstenlinie, das Relief, die Bauwerke und die einzelnen Bauschritte.">
+<meta property="og:title" content="Metro Vancouver · __FAKTOR__ · Open Brick Atlas">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://open-brick-atlas.github.io/vancouver-skyline/modell/__SLUG__/">
 <meta property="og:image" content="https://open-brick-atlas.github.io/vancouver-skyline/bilder/__SLUG__-insel.jpg">
-<meta property="og:image:alt" content="Vancouver aus Klemmbausteinen mit dem Burrard Inlet und den North Shore Mountains.">
+<meta property="og:image:alt" content="Metro Vancouver aus Klemmbausteinen mit dem Burrard Inlet und den North Shore Mountains.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2319325a'/%3E%3Cpath fill='%23fff' d='M5 6h5l6 15 6-15h5l-8 20h-6Z'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
@@ -69,19 +69,19 @@ canvas:active{cursor:grabbing}
 #stage.terrain{background:radial-gradient(ellipse,#d1e4dc 10%,#c2dfe8 65%,#add2e2);border-radius:16px}
 #stage.terrain:before{display:none}
 #mapModes{position:absolute;left:8px;top:20px;display:flex;gap:7px}
-#terrain,#modeToggle button,#peaks button{
+#terrain,#peaks button{
   display:flex;align-items:center;gap:6px;border-radius:24px;padding:0 12px;
   font-size:13px;font-weight:600;background:var(--glass);border:1px solid var(--line)
 }
-#terrain[aria-pressed=true],#modeToggle button[aria-pressed=true],#peaks button[aria-pressed=true]{
+#terrain[aria-pressed=true],#peaks button[aria-pressed=true]{
   background:var(--ink);color:white;border-color:transparent
 }
 #terrainInfo{border-top:1px solid var(--line);padding:11px 0 16px}
-#terrainInfo .row,#peaks,#modeToggle{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
+#terrainInfo .row,#peaks{display:flex;flex-wrap:wrap;align-items:center;gap:7px}
 #terrainInfo p,#rasterNote{font-size:13px;color:var(--muted);margin:7px 0}
 #terrainInfo strong,#ratio{font-size:14px}
 #peaks button{font-size:12px;padding:0 9px;border-color:var(--sea);color:var(--sea)}
-#peaks button:hover,#modeToggle button:hover,#terrain:hover{background:var(--sea);color:white}
+#peaks button:hover,#terrain:hover{background:var(--sea);color:white}
 #legend{display:flex;gap:8px;align-items:center;font-size:12px}
 #heightColors{width:125px;height:7px;border-radius:4px;box-shadow:inset 0 0 0 1px #103c3537}
 #probe{position:absolute;pointer-events:none;width:15px;height:15px;left:-7.5px;top:-7.5px;border:2px solid white;box-shadow:0 0 1px 2px var(--ink);background:var(--hot);border-radius:50%}
@@ -108,14 +108,15 @@ canvas:active{cursor:grabbing}
 footer{overflow-wrap:anywhere}
 
 #stage canvas:focus-visible{outline-offset:-4px}
-#pins,#leaders,#coastline,#risks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-#leaders,#coastline,#risks{width:100%;height:100%}
-#coast{display:flex;align-items:center;gap:8px;background:var(--glass);border-radius:24px;padding:0 15px;border:1px solid var(--line);font-size:13px;font-weight:600}
-#coast[aria-pressed=true]{color:white;background:var(--ink);border-color:transparent}
+#pins,#leaders,#coastline,#districtLine,#risks{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#leaders,#coastline,#districtLine,#risks{width:100%;height:100%}
+#coast,#district{display:flex;align-items:center;gap:8px;background:var(--glass);border-radius:24px;padding:0 15px;border:1px solid var(--line);font-size:13px;font-weight:600}
+#coast[aria-pressed=true],#district[aria-pressed=true]{color:white;background:var(--ink);border-color:transparent}
 #coast[aria-pressed=true] svg{color:#ffb36b}
-#coast small{font-weight:400;font-size:12px}
+#district svg{color:#167084}
+#district[aria-pressed=true] svg{color:#82eaff}
+#coast svg{color:#bb5520}
 @media(min-width:881px) and (min-height:650px){#viewer{position:sticky;top:0}}
-#coast[aria-pressed=false] small{display:none}
 
 .pin{position:absolute;left:0;top:0;width:44px;height:44px;min-height:0;pointer-events:auto;font-variant-numeric:tabular-nums}
 .pin span{display:grid;place-items:center;position:absolute;inset:9px;border-radius:50%;background:#fffcf2;color:#12383b;font-size:12px;font-weight:730;box-shadow:0 2px 6px #051e3054}
@@ -164,7 +165,7 @@ dialog button{font-size:25px;min-width:44px}
  h1{font-size:clamp(40px,10.7vw,76px);margin-bottom:0}
  #facts{text-align:right;font-size:13px;max-width:190px}
  #mapModes{left:var(--edge);top:9px}
- #coast,#terrain{padding:0 11px}
+ #coast,#district,#terrain{padding:0 11px}
  #mapModes:not([hidden])~#detail{top:59px}
  #stage.terrain{border-radius:0}
  #stage{height:clamp(385px,min(100vw,57svh),660px);margin-inline:calc(-1 * var(--edge))}
@@ -194,12 +195,11 @@ dialog button{font-size:25px;min-width:44px}
  #facts{grid-column:1/-1;text-align:left;max-width:none;margin-top:3px}
  .group button{min-width:39px;min-height:41px}
  #tools{gap:4px}#scale{font-size:10px;padding:5px 6px}
- #about .long,#coast small{display:none}
+ #about .long{display:none}
  #mapModes{gap:4px}
- #coast,#terrain{padding:0 9px;gap:5px;font-size:12px}
+ #coast,#district,#terrain{padding:0 9px;gap:5px;font-size:12px}
  #terrainInfo .row{justify-content:flex-start;gap:8px 14px}
  #terrainInfo .row:first-child{justify-content:space-between}
- #modeToggle button{padding:0 10px}
  #terrainInfo strong{font-size:13px}
  #riskModes select{flex:auto}
  #stage.terrain #detail{max-width:calc(100% - var(--edge)*2)}
@@ -207,10 +207,8 @@ dialog button{font-size:25px;min-width:44px}
  .pin span{inset:10px}
 }
 @media(max-width:370px){
- #coast small{display:none}#scale{bottom:62px}#tools{right:50%;transform:translateX(50%)}
- #terrain svg,#coast svg{display:none}
- #modeToggle{gap:4px}
- #modeToggle button{padding:0 8px}
+ #scale{bottom:62px}#tools{right:50%;transform:translateX(50%)}
+ #terrain svg{display:none}
 }
 @media(prefers-reduced-motion:no-preference){button,.pin span{transition:background .16s,color .16s}}
 #build,#joints{margin:0;border-top:1px solid var(--line);font-size:14px}
@@ -249,15 +247,24 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
 @media(max-width:355px){.seitenmenue a{font-size:13px;padding:8px 5px}}
 
  header .seitenmenue{margin:0;gap:8px}
- .faktorwahl{display:flex;align-items:center;gap:4px;margin:12px 0 3px;grid-column:1/-1}
- .faktorwahl a{font-size:14px;color:#234843;text-decoration:none;padding:7px 10px;border:1px solid #bdcbc3;border-radius:18px;font-weight:600}
- .faktorwahl a[aria-current]{background:#105d78;color:white;border-color:#105d78}
- .faktorwahl a:focus-visible,.faktorwahl a:hover{color:#105d78;background:#deedf0}
+ .scaleInfo{grid-column:1/-1;margin:10px 0 2px;color:var(--sea);font-size:14px;font-weight:650}
  .study-warning{font-size:14px;line-height:1.45;color:#894320;grid-column:1/-1;margin:7px 0 2px}
- @media(max-width:880px){header{flex-wrap:wrap;height:auto;gap:2px 6px;padding:5px 0}.brand{font-size:12px}.brand svg{width:26px}header .seitenmenue{order:3;flex:0 0 100%;gap:3px;padding:1px 0 6px}.faktorwahl{margin:7px 0 4px;gap:6px}.faktorwahl a{flex:auto;text-align:center}.intro{padding-top:10px}.study-warning{font-size:13px;margin:4px 0}}
- @media(max-width:365px){.brand{font-size:11px}.faktorwahl{gap:3px}.faktorwahl a{padding:7px;min-width:40px}}
+ @media(max-width:880px){header{flex-wrap:wrap;height:auto;gap:2px 6px;padding:5px 0}.brand{font-size:12px}.brand svg{width:26px}header .seitenmenue{order:3;flex:0 0 100%;gap:3px;padding:1px 0 6px}.scaleInfo{margin:6px 0 0}.intro{padding-top:10px}.study-warning{font-size:13px;margin:4px 0}}
+ @media(max-width:365px){.brand{font-size:11px}}
   .study-warning a{color:inherit;text-underline-offset:3px}
- .faktorwahl a{min-width:52px;text-align:center}
+ @media(max-width:880px){
+   .intro h1{grid-column:1/-1;font-size:clamp(34px,9vw,54px)}
+   #facts{grid-column:1/-1;text-align:left;max-width:none;margin-top:3px}
+ }
+ @media(max-width:445px){
+   #mapModes button{gap:4px;padding:0 8px}
+   #mapModes #terrain svg{display:none}
+ }
+ @media(max-width:361px){
+   #mapModes button{padding:0 6px}
+   #mapModes svg{width:12px}
+   #compass{width:42px;height:42px;top:10px}
+ }
 </style>
 </head>
 <body>
@@ -267,19 +274,19 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     Open Brick Atlas
   </div>
   <nav class="seitenmenue" aria-label="Ansicht wechseln">
-    <a href="__BASIS__#__SLUG__">Höhenvergleich</a>
+    <a href="__BASIS__">Übersicht</a>
     <a href="__BASIS__modell/__SLUG__/" aria-current="page">3D-Modell</a>
     <a href="__BASIS__bauhilfe/__SLUG__/">Bauhilfe</a>
   </nav>
   <button id="about" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 17v-6m0-4v1"/></svg><span><span class="long">Modell &amp; </span>Quellen</span></button>
 </header>
-<noscript><p>Die interaktive Ansicht braucht JavaScript. <a href="__BASIS__bilder/__SLUG__-insel.jpg">Modell ansehen</a> · <a href="vancouver.ldr">LDraw herunterladen</a> · <a href="pick-a-brick.csv">Teileliste</a></p></noscript>
+<noscript><p>Die interaktive Ansicht braucht JavaScript. <a href="__BASIS__bilder/__SLUG__-insel.jpg">Modell ansehen</a> · <a href="vancouver.ldr">LDraw herunterladen</a> · <a href="__BASIS__#teile">Alle Bestelllisten</a></p></noscript>
 <main>
   <section class="intro">
-    <p class="eyebrow">British Columbia · __FAKTOR__ Höhenmaßstab</p>
-    <h1>Vancouver</h1>
+    <p class="eyebrow">British Columbia · Kanada</p>
+    <h1>Metro Vancouver</h1>
     <p id="facts"></p>
-    <nav class="faktorwahl" aria-label="Bauhöhe wählen">__WAHL__</nav>
+    <div class="scaleInfo">__WAHL__</div>
     <p class="study-warning">__STUFE__ m je Platte · <a id="weakest" href="__BASIS__bauhilfe/__SLUG__/"></a></p>
   </section>
   <section id="explore" aria-labelledby="heading">
@@ -308,6 +315,12 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
           <path stroke="#fff4cc" stroke-width="1.15" vector-effect="non-scaling-stroke"/>
         </g>
       </svg>
+      <svg id="districtLine" aria-hidden="true" hidden>
+        <g fill="none" stroke-linejoin="round" id="districtOutline">
+          <path stroke="#073847" stroke-width="3.5" vector-effect="non-scaling-stroke"/>
+          <path stroke="#82eaff" stroke-width="2.25" stroke-dasharray="6 3" vector-effect="non-scaling-stroke"/>
+        </g>
+      </svg>
       <svg id="risks" aria-hidden="true" hidden>
         <g id="jointGrid" fill="none">
           <path id="lowerSeams" stroke="#ffd170" stroke-dasharray="3 2" vector-effect="non-scaling-stroke"/>
@@ -324,7 +337,11 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
       </button>
       <button id="coast" hidden aria-pressed="false" aria-label="Vereinfachte Küstenlinie von ESA WorldCover" title="Vereinfachte Küste nach ESA WorldCover">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14c3 0 3-4 6-4 4 0 2 5 5 5s3-6 5-7l4-1M2 20c4-3 6-3 10-1s6 2 10-1"/></svg>
-        Küstenlinie <small>WorldCover 2021</small>
+        Ufer
+      </button>
+      <button id="district" hidden aria-pressed="false" aria-label="Bezirksgrenze von Metro Vancouver" title="Grenze des Metro Vancouver Regional District">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 2" aria-hidden="true"><path d="M3 19V9l7-1V3h11v12h-6v4Z"/></svg>
+        Grenze
       </button>
       </div>
       <button id="compass" aria-label="Draufsicht mit Norden oben" title="Draufsicht mit Norden oben">
@@ -348,13 +365,9 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     </div>
     <div id="terrainInfo" hidden title="Die Höhen sind Schätzwerte je Rasterzelle. Die Bauhöhe ist auf ganze Platten gerundet.">
       <div class="row">
-        <strong id="ratio" aria-live="polite"></strong>
-        <div id="modeToggle" role="group" aria-label="Höhenmaßstab">
-          <button id="trueScale" aria-pressed="true">1× real</button>
-          <button id="strongScale" aria-pressed="false">__FAKTOR__ Höhe</button>
-        </div>
+        <strong id="ratio">1 ∶ 50.000 auf allen Achsen</strong>
       </div>
-      <p id="terrainNote"></p>
+      <p id="terrainNote">Die Zellen zeigen die gemessene Oberfläche und vier ergänzte Gipfelhöhen vor der Rundung auf ganze Platten. Eine Zelle entspricht 400 × 400 m.</p>
       <div class="row">
         <div id="legend" aria-label="Höhenfarben"><span>0 m</span><span id="heightColors"></span><span id="peakHeight"></span></div>
         <div id="peaks" role="group" aria-label="Gipfel ansteuern"></div>
@@ -406,14 +419,15 @@ select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='ht
     <p>Katalogpreise vom 29.12.2026 bei LEGO Pick a Brick Deutschland, ohne Versand und Service. Masse nach BrickLink. Farbvarianten und die aktuelle Verfügbarkeit können abweichen.</p>
     <a target="_blank" rel="noopener" href="https://github.com/open-brick-atlas/vancouver-skyline/blob/main/region/daten/kosten.json">Katalogdaten und Quellen</a>
   </div>
-  <p>Das Relief reicht vom Fraser River und dem Flughafen Vancouver bis zu den North Shore Mountains. Meer und Flussarme sind dunkelblau, höher gelegene Seen sandblau. Die acht südlich angefügten Reihen tragen den Schriftzug VANCOUVER.</p>
+  <p>Der <a href="https://github.com/open-brick-atlas/vancouver-skyline/blob/main/region/GRENZE.md" target="_blank" rel="noopener">Metro Vancouver Regional District</a> reicht von der US-Grenze bis in die North Shore Mountains. Meer und Flussarme sind dunkelblau, höher gelegene Seen sandblau. Außerhalb des Bezirks bleibt der hellgraue Sockel eine Plattenhöhe unter dem Wasserspiegel. Acht zusätzliche Reihen tragen den Schriftzug METRO VANCOUVER.</p>
   <p id="note"></p>
-  <p>Die Wasserflächen stammen aus <a href="https://esa-worldcover.org/en" target="_blank" rel="noopener">ESA WorldCover 2021</a>. „Küstenlinie“ blendet die vereinfachten Ufer aus dem 10-m-Raster ein. Auf diese Weise siehst du, wie die Noppen schmale Buchten und Flussarme verändern. Im Geländemodus liegen die Linien in der Ebene des Meeresspiegels.</p>
+  <p>„Ufer“ zeichnet die vereinfachten Wasserlinien aus <a href="https://esa-worldcover.org/en" target="_blank" rel="noopener">ESA WorldCover 2021</a> in Orange ein. „Grenze“ zeigt die amtliche Bezirksgrenze als gestrichelte türkisfarbene Linie. Der Bezirk umfasst auch Gewässer. Beide Linien lassen sich unabhängig schalten. Sie liegen in der Ebene des Meeresspiegels. In der Draufsicht lassen sich die Verläufe direkt mit den Noppen vergleichen.</p>
+  <p>Grenzdaten der <a href="https://catalogue.data.gov.bc.ca/dataset/d1aff64e-dbfe-45a6-af97-582b7f6418b9" target="_blank" rel="noopener">Province of British Columbia</a> · <a href="https://www2.gov.bc.ca/gov/content/data/policy-standards/data-policies/open-data/open-government-licence-bc" target="_blank" rel="noopener">Open Government Licence – British Columbia</a></p>
   <p>Der Regler schneidet das gesamte Modell in horizontalen Schichten. Die Bauschritte folgen dem Bauplan. Auf Sockel und Relief folgen die einzelnen Bauwerke. Tippe auf ein Teil, um seine Elementnummer und seinen Bauschritt zu sehen. Für die Beurteilung von Auflage und Halt ist ein Probebau nötig.</p>
   <p>Zum Verschieben die Umschalttaste halten und ziehen. Pfeiltasten drehen, Plus und Minus zoomen, Pos1 zeigt wieder das ganze Modell. Der Kompass öffnet die Draufsicht. Auf Touchscreens schaltet der Doppelpfeil zwischen Drehen und Scrollen um.</p>
-  <p><a href="__BASIS__bilder/__SLUG__-insel.jpg" target="_blank" rel="noopener">Gesamtansicht · __FAKTOR__</a> · <a href="__BASIS__bilder/__SLUG__-detail.jpg" target="_blank" rel="noopener">Downtown und North Shore</a> · <a href="__BASIS__#__SLUG__">Höhen vergleichen</a></p>
-  <p id="downloads"><a id="ldr" download="vancouver-__SLUG__.ldr">LDraw-Modell</a><a id="csv" download="vancouver-__SLUG__-teile.csv">Bedarf als CSV</a></p>
-  <p>Die Teileliste gehört zum Entwurf mit Höhenfaktor __FAKTOR__. Bestand und Lieferbarkeit vor einem Einkauf prüfen.</p>
+  <p><a href="__BASIS__bilder/__SLUG__-insel.jpg" target="_blank" rel="noopener">Gesamtansicht · __FAKTOR__</a> · <a href="__BASIS__bilder/__SLUG__-detail.jpg" target="_blank" rel="noopener">Downtown und North Shore</a> · <a href="__BASIS__">Zur Übersicht</a></p>
+  <p id="downloads"><a id="ldr" download="vancouver-__SLUG__.ldr">LDraw-Modell</a></p>
+  <p>Erst alle CSV-Pakete zusammen ergeben den vollständigen Bedarf. Jedes Paket genau einmal verwenden. Bestand und Lieferbarkeit vor einem Einkauf prüfen.</p>
   <hr><p class="small">Herkunft und Nutzung</p>
   <p><a href="https://github.com/open-brick-atlas/vancouver-skyline" target="_blank" rel="noopener">Open Brick Atlas · Vancouver Skyline</a></p>
   <p>Programmcode unter <a href="https://github.com/open-brick-atlas/vancouver-skyline/blob/main/LICENSE" target="_blank" rel="noopener">MIT</a>. Eigene Texte, Bilder und Entwurfsbeiträge unter <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
@@ -431,11 +445,16 @@ if(M.gesamt.max_abtrennbar){
   $('weakest').textContent='Bis zu '+M.gesamt.max_abtrennbar+' Teile an einer Noppe';
   $('weakest').href+='#risiko';
 }else $('weakest').textContent='Bauhilfe öffnen';
-$('modeToggle').hidden=M.faktor===1;
 const {breite:W, tiefe:D, teile:parts, orte:places} = M;
-for(const id of ['csv','ldr']){
-  $(id).href=URL.createObjectURL(new Blob([M[id]],{type:id==='csv'?'text/csv':'text/plain'}));
-}
+if(M.stufe!==160||M.meter!==400||M.meer!==3)throw Error('Modellmaßstab prüfen');
+$('ldr').href=URL.createObjectURL(new Blob([M.ldr],{type:'text/plain'}));
+const orders=Object.entries(M.pakete);
+orders.forEach(([file,body],i)=>{
+  const a=document.createElement('a');
+  a.id='csv'+i;a.download=file;a.textContent='Bestellliste '+(i+1)+' von '+orders.length+' · CSV';
+  a.href=URL.createObjectURL(new Blob([body],{type:'text/csv'}));
+  $('downloads').append(a);
+});
 const summitRefs=M.gipfel.map(g=>({
   name:g.name+' · '+g.meter+' m',
   quellen:[g.quelle,g.name_quelle].filter(Boolean)
@@ -466,7 +485,7 @@ const worldCover='© ESA WorldCover project 2021 / Contains modified Copernicus 
 $('credit').textContent=$('source').textContent=M.quelle.includes('ESA WorldCover project')?M.quelle:M.quelle+' · '+worldCover;
 $('note').textContent=M.note||'';
 $('note').hidden=!M.note;
-$('dimensions').textContent='Eine Noppe entspricht in der Ebene '+count(M.meter)+' Metern. Die Karte umfasst 32 × 32 km im Maßstab 1 ∶ 50.000. Mit dem Schriftzug misst das Modell '+M.mass.join(' × ')+' Noppen ('+M.mass.map(n=>count(n*.8)).join(' × ')+' cm). Die Maßstabsleiste gilt entlang der horizontalen Bildschirmachse.';
+$('dimensions').textContent='Eine Noppe entspricht in der Ebene '+count(M.meter)+' Metern. Die Karte umfasst 96 × 64 km im Maßstab 1 ∶ 50.000. Mit dem Schriftzug misst das Modell '+M.mass.join(' × ')+' Noppen ('+M.mass.map(n=>count(n*.8)).join(' × ')+' cm). Die Maßstabsleiste gilt entlang der horizontalen Bildschirmachse.';
 if(Number.isFinite(M.kosten?.masse_mg)&&Number.isFinite(M.kosten?.preis_cent)){
   const kg=(M.kosten.masse_mg/1e6).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
   const price=(M.kosten.preis_cent/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
@@ -497,7 +516,7 @@ function footprint(){
   $('shadow').setAttribute('d',strips.join(''));
 }
 let visible=[], selected=-1, marks=true, request=0, motion;
-let manual=false, inspecting=false, isolated=false, terrain=false, factor=1, probe=null;
+let manual=false, inspecting=false, isolated=false, terrain=false, probe=null;
 const inChapter=(place,s)=>place.start<=s&&s<=place.ende;
 const chapterAt=s=>places.find(p=>inChapter(p,s));
 function setSolo(active){
@@ -509,6 +528,7 @@ function setSolo(active){
   $('marks').disabled=active;
   $('mapModes').hidden=active;
   $('coast').hidden=active||!M.kueste?.length;
+  $('district').hidden=active||!M.grenze?.length;
   slice(levels.length);
 }
 function soloMode(active){
@@ -534,7 +554,7 @@ function slice(index,progress=null){
     // Im Bauplan zählt nur die Schrittfolge. Die Schnitthöhe gilt im Schichtmodus.
     if(manual?M.schritte[i]>progress:z+h>ceiling)return;
     if(isolated&&!inChapter(places[selected],M.schritte[i]))return;
-    colors[i]=manual&&M.schritte[i]<progress?[.55,.61,.62]:rgb(p[6]);
+    colors[i]=manual&&M.schritte[i]<progress?past:normalColors[i];
     visible.push(i);
     for(let b=y;b<y+d;b++)for(let a=x;a<x+w;a++){
       const n=b*W+a;
@@ -549,8 +569,8 @@ function slice(index,progress=null){
   $('prev').disabled=index===1;$('next').disabled=index===levels.length;
   $('detail').hidden=true;
   $('scale').hidden=isolated||manual&&!!chapterAt(progress);
-  footprint();
-  renderer.update();
+  // Bei schnellen Reglerbewegungen nur die letzte Geometrie im Frame hochladen.
+  geometryDirty=true;
   schedule();
 }
 
@@ -714,7 +734,7 @@ function webgl(gl){
       }else if(filtered){
         knobs.update(allButtons);filtered=false;
       }
-      boxes.draw(0);flat.draw(2);knobs.draw(1);
+      boxes.draw(0);flat.draw(2);if(v.k>=2.1)knobs.draw(1);
     }
   };
 }
@@ -735,12 +755,14 @@ function painter(ctx){
     };
     for(const i of visible.slice().sort((i,j)=>rank(i)-rank(j))){
       const [x,y,z,w,d,h,col]=parts[i],top=(z+h)*elevation,base=z*elevation;
+      const [cx,cy]=v.at(x+w/2,y+d/2,top);
+      if(cx<-(w+d)*v.k||cx>v.w+(w+d)*v.k||cy<-(w+d+h)*v.k||cy>v.h+(w+d+h)*v.k)continue;
       const shade=q=>'rgb('+colors[i].map(c=>Math.round(c*q*255)).join(',')+')';
       const face=(x1,y1,x2,y2,f)=>polygon([v.at(x1,y1,base),v.at(x2,y2,base),v.at(x2,y2,top),v.at(x1,y1,top)],shade(f));
       const a=v.s>0?x+w:x,b=v.c>0?y+d:y;
       face(a,y,a,y+d,v.s>0?.6:.84);face(x,b,x+w,b,v.c>0?.7:.8);
       polygon([v.at(x,y,top),v.at(x+w,y,top),v.at(x+w,y+d,top),v.at(x,y+d,top)],shade(1));
-      if(smooth[i])continue;
+      if(smooth[i]||v.k<2.1)continue;
       // Noppen zusammen mit dem zugehörigen Teil malen. Höhere Vorderkanten
       // können sie dadurch verdecken, glatte Fliesen bleiben durchgängig glatt.
       for(const [tone,offset] of [[.62,.02],[1.09,.21]]){
@@ -756,7 +778,8 @@ function painter(ctx){
   }};
 }
 
-const colors=parts.map(p=>rgb(p[6]));
+const normalColors=parts.map(p=>rgb(p[6])), colors=normalColors.slice(), past=[.55,.61,.62];
+let geometryDirty=false;
 // Die Eingabefläche bleibt beim Wechsel zu 2D bestehen, auch nach GPU-Verlust.
 const engine=$('engine'), pen=canvas.getContext('2d'), fallback=painter(pen);
 let gl=null, renderer=fallback;
@@ -834,6 +857,7 @@ function render(now){
     for(const key in view)view[key]=motion.from[key]+r*(motion.to[key]-motion.from[key]);
     if(t<1)schedule();else motion=null;
   }
+  if(geometryDirty){footprint();renderer.update();geometryDirty=false}
   const v=projection=project();
   const ratio=Math.min(2.2,Math.max(1.35,devicePixelRatio||1),Math.sqrt(3.2e6/(v.w*v.h)));
   const width=Math.round(v.w*ratio),h=Math.round(v.h*ratio);
@@ -846,9 +870,11 @@ function render(now){
     renderer.draw(v);
   }
   const [left,top]=v.at(0,0,isolated?frames.get(places[selected]).z0:0);
-  if(coast){
-    // Identische Noppenkoordinaten, gleicher Maßstab und derselbe Ursprung wie im Modell.
-    $('outline').setAttribute('transform','matrix('+[v.c*v.k,v.s*v.u*v.k,-v.s*v.k,v.c*v.u*v.k,left,top].join(' ')+')');
+  if(coast||district){
+    const [x0,y0]=v.at(0,0,terrain?0:M.meer*elevation);
+    const matrix='matrix('+[v.c*v.k,v.s*v.u*v.k,-v.s*v.k,v.c*v.u*v.k,x0,y0].join(' ')+')';
+    if(coast)$('outline').setAttribute('transform',matrix);
+    if(district)$('districtOutline').setAttribute('transform',matrix);
   }
   $('shadow').setAttribute('transform','matrix('+[v.c*v.k,v.s*v.u*v.k,-v.s*v.k,v.c*v.u*v.k,left+4,top+7].join(' ')+')');
   const bearing=Math.atan2(v.s,v.c*v.u);
@@ -858,7 +884,7 @@ function render(now){
   const size=[.05,.1,.2,.5,1,2,5,10,20,50].filter(n=>n*1000*v.k/M.meter<Math.min(96,v.w*.17)).at(-1)||.05;
   $('km').textContent=size<1?count(Math.round(size*1000))+' m':count(size)+' km';
   $('bar').style.width=size*1000*v.k/M.meter+'px';
-  $('in').disabled=view.zoom>=12;$('out').disabled=view.zoom<=minZoom();
+  $('in').disabled=view.zoom>=28;$('out').disabled=view.zoom<=minZoom();
   positionPins(v);
   if(inspecting){
     const [x0,y0]=v.at(0,0,levels[layer.value-1]*elevation);
@@ -876,35 +902,43 @@ function render(now){
     }
   }
 }
-let coast=false,oldMarks=true;
-function shore(active){
-  if(coast===active)return;
-  coast=active;
-  $('coast').setAttribute('aria-pressed',String(active));
-  $('coastline').toggleAttribute('hidden',!active);
-  if(terrain){schedule();return}
-  if(active){
-    oldMarks=marks;marks=false;
-    select(-1);
-    motion=null;
-    view={...start(),a:0,e:90};
-  }else marks=oldMarks;
+let coast=false,district=false,oldMarks=true;
+function overlays(ufer,grenze){
+  if(coast===ufer&&district===grenze)return;
+  if((ufer||grenze)&&inspecting){closeJoints(false);slice(levels.length)}
+  const vorher=coast||district;
+  coast=ufer;district=grenze;
+  $('coast').setAttribute('aria-pressed',String(coast));
+  $('district').setAttribute('aria-pressed',String(district));
+  $('coastline').toggleAttribute('hidden',!coast);
+  $('districtLine').toggleAttribute('hidden',!district);
+  if(!terrain){
+    if(!vorher&&(coast||district)){
+      oldMarks=marks;marks=false;
+      select(-1);
+      motion=null;
+      view={...start(),a:0,e:90};
+    }else if(vorher&&!coast&&!district)marks=oldMarks;
+  }
   schedule();
 }
-if(M.kueste?.length){
-  const paths=M.kueste.map(line=>'M'+line.map(([x,y])=>x+' '+y).join('L')).join('');
-  for(const path of $('outline').children)path.setAttribute('d',paths);
-  $('coast').hidden=false;
-  $('coast').onclick=()=>shore(!coast);
+function loadLines(lines,group,button,action){
+  if(!lines?.length)return;
+  const paths=lines.map(line=>'M'+line.map(([x,y])=>x+' '+y).join('L')).join('');
+  for(const path of $(group).children)path.setAttribute('d',paths);
+  $(button).hidden=false;
+  $(button).onclick=action;
 }
+loadLines(M.kueste,'outline','coast',()=>overlays(!coast,district));
+loadLines(M.grenze,'districtOutline','district',()=>overlays(coast,!district));
 function move(to){
-  if(!terrain)shore(false);
   const from={...view};
   from.a+=360*Math.round((to.a-from.a)/360);
   if(reduce){motion=null;view=to}else motion={start:performance.now(),from,to};
   schedule();
 }
 function reset(){
+  overlays(false,false);
   if(terrain){clearProbe();move(start());return}
   if(manual){leaveBuild();return}
   if(inspecting){closeJoints(false);slice(levels.length)}
@@ -922,14 +956,14 @@ function shift(dx,dy,at=project()){
 function minZoom(){return manual&&chapterAt(+step.value)?0.08:0.75}
 function zoom(factor,x,y){
   motion=null;
-  const k=view.zoom;view.zoom=clamp(k*factor,minZoom(),12);
+  const k=view.zoom;view.zoom=clamp(k*factor,minZoom(),28);
   if(x!=null){
     const v=project(),delta=1-view.zoom/k;
     shift((x-v.w/2)*delta,(y-v.h/2)*delta,v);
   }
   schedule();
 }
-function turn(dx,dy){if(!terrain)shore(false);motion=null;view.a+=dx;view.e=clamp(view.e+dy,terrain?6:18,90);schedule()}
+function turn(dx,dy){motion=null;view.a+=dx;view.e=clamp(view.e+dy,terrain?6:18,90);schedule()}
 
 const pins=places.map((place,i)=>{
   const li=document.createElement('li'),link=document.createElement('button'),pin=document.createElement('button');
@@ -978,8 +1012,8 @@ function select(i){
   const list=$('places');
   if(list.scrollWidth>list.clientWidth)list.scrollLeft+=link.getBoundingClientRect().left-list.getBoundingClientRect().left;
   if(levels[layer.value-1]<p.z)slice(levels.length);
-  shore(false);marks=true;
-  move({...view,...frames.get(p).center,zoom:stage.clientWidth<600?6.6:5.2,e:Math.min(56,Math.max(36,view.e))});
+  overlays(false,false);marks=true;
+  move({...view,...frames.get(p).center,zoom:stage.clientWidth<600?16:12,e:Math.min(56,Math.max(36,view.e))});
 }
 const pinOffsets=[];
 for(let j=-13;j<=13;j++)for(let i=-13;i<=13;i++)pinOffsets.push([i*14,j*14-34]);
@@ -1147,28 +1181,28 @@ function baseView(s){
   const group=parts.slice(ids.indexOf(from),ids.lastIndexOf(to)+1);
   const x0=Math.min(...group.map(p=>p[0])),x1=Math.max(...group.map(p=>p[0]+p[3]));
   const y0=Math.min(...group.map(p=>p[1])),y1=Math.max(...group.map(p=>p[1]+p[4]));
-  return {...stepView(),x:(x0+x1)/2,y:(y0+y1)/2,zoom:clamp(54/Math.max(x1-x0,y1-y0),1,5)};
+  return {...stepView(),x:(x0+x1)/2,y:(y0+y1)/2,zoom:clamp(106/Math.max(x1-x0,y1-y0),1,10)};
 }
 function leaveBuild(){
   manual=false;$('build').open=false;
-  $('layers').hidden=false;$('marks').disabled=false;$('mapModes').hidden=false;$('coast').hidden=!M.kueste?.length;
+  $('layers').hidden=false;$('marks').disabled=false;$('mapModes').hidden=false;$('coast').hidden=!M.kueste?.length;$('district').hidden=!M.grenze?.length;
   slice(levels.length);reset();
 }
 function assemble(s){
   if(terrain)setTerrain(false);
   if(inspecting)closeJoints(false);
   s=clamp(s,1,nSteps);step.value=s;
-  select(-1);shore(false);
+  select(-1);overlays(false,false);
   const place=chapterAt(s);
   chapter.value=place?.start||1;
   const rows=parts.filter((p,i)=>M.schritte[i]===s);
   const ceiling=Math.max(...rows.map(p=>p[2]+p[5]));
-  $('layers').hidden=true;$('marks').disabled=true;$('mapModes').hidden=true;$('coast').hidden=true;
+  $('layers').hidden=true;$('marks').disabled=true;$('mapModes').hidden=true;$('coast').hidden=true;$('district').hidden=true;
   $('stepNo').textContent=s+' / '+nSteps;
   $('backward').disabled=s===1;$('forward').disabled=s===nSteps;
   const flat=rows.filter(p=>tiles.has(p[7])).length;
   const title=place?place.name+' · '+(s-place.start+1)+' / '+(place.ende-place.start+1):
-    flat?'Schriftzug VANCOUVER':ceiling<=M.basis?'Sockel':'Relief';
+    flat?'Schriftzug METRO VANCOUVER':ceiling<=M.basis?'Sockel':'Relief';
   const bottom=Math.min(...rows.map(p=>p[2]));
   const levelName=ceiling<=M.basis&&bottom+1===ceiling?
     (ceiling===1?'unten auslegen':'oben verbinden'):layerText(bottom,ceiling-bottom);
@@ -1190,7 +1224,7 @@ function assemble(s){
       const active=b.getAttribute('aria-pressed')!=='true';
       for(const q of $('materials').querySelectorAll('button'))q.setAttribute('aria-pressed','false');
       b.setAttribute('aria-pressed',String(active));
-      move(active?{...stepView(place),x:x+w/2,y:y+d/2,zoom:place?1.5:Math.min(11,54/Math.max(w,d))}:{...focus});
+      move(active?{...stepView(place),x:x+w/2,y:y+d/2,zoom:place?1.5:Math.min(24,106/Math.max(w,d))}:{...focus});
       if(stage.getBoundingClientRect().bottom<stage.clientHeight*.65)stage.scrollIntoView({block:'start'});
     };
     li.append(b);$('materials').append(li);
@@ -1207,8 +1241,8 @@ $('forward').onclick=()=>assemble(+step.value+1);
 // Unquantisiertes Referenzrelief. In der Geometrie entspricht eine Einheit
 // auf allen Achsen M.meter. Meereshöhe ist Null und enthält keinen Sockel.
 const peak=Math.max(...M.relief.map(p=>p[4]));
-const landScope={bounds:M.relief.map(([x,y,,,m])=>
-  [x+.5-W/2,y+.5-D/2,0,.5,.5,Math.abs(m/M.meter*5)+.4])};
+// Die Verwaltungsgrenze schließt auch küstenferne Wasserflächen ein.
+const landScope={bounds:[[0,0,0,W/2,D/2,peak/M.meter+.4]]};
 const ramp=['#145742','#609460','#bfc782','#b57f59','#fff5dc'];
 $('heightColors').style.background='linear-gradient(to right,'+ramp.join(',')+')';
 $('peakHeight').textContent=count(peak)+' m';
@@ -1222,7 +1256,7 @@ for(const [name,x,y] of summits){
   btn.setAttribute('aria-pressed','false');
   btn.onclick=()=>{
     markHeight(cell);showStage();
-    move({...view,x:x+.5,y:y+.5,z:cell[4]*factor/M.meter/2,e:34,zoom:5});
+    move({...view,x:x+.5,y:y+.5,z:cell[4]/M.meter/2,e:34,zoom:10});
   };
   $('peaks').append(btn);summitButtons.set(cell,btn);
 }
@@ -1243,35 +1277,21 @@ function markHeight(cell){
     ' m · '+inBricks+(inBricks===1?' Platte':' Platten')+' über Wasser';
   $('detail').hidden=false;schedule();
 }
-function terrainScale(n){
-  factor=n;
-  $('ratio').textContent=n===1?'1 ∶ 50.000 auf allen Achsen':count(n)+'-fache Überhöhung';
-  $('terrainNote').textContent=n===1?
-    'Pro Zelle 400 × 400 m. Die Höhen stammen aus dem Oberflächenmodell und den Gipfelangaben. Die Rundung auf ganze Platten entfällt.':
-    'Das Gelände zeigt die Überhöhung des gewählten Bauplans vor der Rundung auf Platten. Eine Zelle entspricht 400 × 400 m.';
-  $('trueScale').setAttribute('aria-pressed',String(n===1));
-  $('strongScale').setAttribute('aria-pressed',String(n===M.faktor));
-  if(probe&&view.zoom>1.5){motion=null;view.z=probe[4]*factor/M.meter/2}
-  schedule();
-}
 function setTerrain(active){
   if(inspecting)closeJoints(false);
   if(manual)leaveBuild();
-  shore(false);select(-1);clearProbe();
+  overlays(false,false);select(-1);clearProbe();
   terrain=active;stage.classList.toggle('terrain',active);
   $('terrain').setAttribute('aria-pressed',String(active));
   $('terrainInfo').hidden=!active;$('layers').hidden=active;
   $('marks').hidden=active;$('shade').setAttribute('visibility',active?'hidden':'visible');
   $('guide').textContent=active?
     'Wähle einen Ort für die vergrößerte Ansicht seines Bauwerks im Modell.':modelGuide;
-  if(active)terrainScale(M.faktor);
-  else slice(levels.length);
+  if(!active)slice(levels.length);
   motion=null;view={...start(),...(active?{e:37}:{})};schedule();
 }
 const modelGuide=$('guide').textContent;
 $('terrain').onclick=()=>setTerrain(!terrain);
-$('trueScale').onclick=()=>terrainScale(1);
-$('strongScale').onclick=()=>terrainScale(M.faktor);
 
 // Ein flaches Feld pro Rasterzelle, kein künstlicher Sockel. Zeichnen und
 // Treffertest verwenden dieselben Flächen in derselben Tiefenreihenfolge.
@@ -1297,7 +1317,7 @@ function paintTerrain(v){
   for(const {cell,top,west,south} of terrainCells.slice().sort((a,b)=>depth(a)-depth(b))){
     const [x,y,,,m]=cell;
     const [u,t]=v.at(x,y,0);
-    const h=m/M.meter*factor*v.t*v.k;
+    const h=m/M.meter*v.t*v.k;
     if(u< -pad||u>v.w+pad||t< -pad||t-h>v.h+pad)continue;
     const face=(c,a,b,d,e,f,g,j,k)=>{
       ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(d,e);ctx.lineTo(f,g);ctx.lineTo(j,k);
@@ -1314,7 +1334,7 @@ function paintTerrain(v){
     face(top,u,a,u+dx,a+dy,u+dx+ex,a+dy+ey,u+ex,a+ey);
   }
   if(probe){
-    const [x,y,,,m]=probe,[u,t]=v.at(x+.5,y+.5,m/M.meter*factor);
+    const [x,y,,,m]=probe,[u,t]=v.at(x+.5,y+.5,m/M.meter);
     $('probe').style.transform='translate('+u+'px,'+t+'px)';
     $('probe').hidden=false;
   }
@@ -1419,11 +1439,12 @@ function showJoint(){
     $('riskSpot').textContent=(whole()?groupAt(q)+' · über Lage '+q.lage+' · ':'')+
       'Bauschritte '+hits.join(' und ')+' · Ausfall betrifft '+impact(q);
   }else $('riskSpot').textContent='';
-  move({...start(),a:0,e:90,...(q?{x:q.x+.5,y:q.y+.5,z:q.lage*elevation,zoom:8}:{})});
+  move({...start(),a:0,e:90,...(q?{x:q.x+.5,y:q.y+.5,z:q.lage*elevation,zoom:18}:{})});
   if(stage.getBoundingClientRect().bottom<stage.clientHeight*.65)stage.scrollIntoView({block:'start'});
 }
 joints.ontoggle=()=>{
   if(joints.open){
+    overlays(false,false);
     if(terrain)setTerrain(false);
     if(manual)leaveBuild();
     if(isolated)select(-1);

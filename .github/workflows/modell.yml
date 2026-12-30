@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           repository: open-brick-atlas/skyline-toolset
-          ref: d2cce7979455be92cc698fb4b0c79d7282f5e848
+          ref: 10bf923bfba0f1caafb5c3788b31eb5302546de5
           path: .ci/skyline-toolset
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
@@ -33,7 +33,8 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}/.ci/skyline-toolset
         run: |
-          python3 -m pip install ".ci/skyline-toolset[mechanik]" pyproj==3.8.0
+          python3 -m pip install ".ci/skyline-toolset[mechanik]" pyproj==3.8.0 shapely==2.2.0
+          python3 region/grenze.py --check
           python3 region/projektion.py --check
           python3 -m unittest discover -s region -v
           python3 region/varianten.py _site --revision "$GITHUB_SHA"
@@ -41,13 +42,13 @@ jobs:
           python3 region/bauen.py ausgabe/region --revision "$GITHUB_SHA"
           cmp ausgabe/region/plan.json _site/modell/1x/plan.json
           python3 region/abnahme.py _site
-      - name: Ansicht, alle Bauschritte und beide Downloads im Browser testen
+      - name: Ansicht, alle Bauschritte und alle Downloads im Browser testen
         if: matrix.python == '3.12'
         run: |
           python3 -m pip install playwright==1.62.0
           python3 -m playwright install --only-shell chromium
           python3 region/auswahl_test.py _site
-          python3 region/ansicht_test.py _site/modell/*/index.html
+          python3 region/ansicht_test.py _site/modell/1x/index.html
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: matrix.python == '3.12'
         with:
@@ -58,6 +59,7 @@ jobs:
             LICENSE
             LICENSES.md
             region/GEO.md
+            region/GRENZE.md
             README.md
           if-no-files-found: error
           retention-days: 30

@@ -113,17 +113,55 @@ def bauwerke(p, seiten):
     assert p.locator("#coast").is_visible()
 
 
+def grenzlinien(p, terrain):
+    # Die Bezirksgrenze enthält Wasser und ist unabhängig vom vereinfachten Ufer schaltbar.
+    assert p.locator("#coastline").is_hidden() and p.locator("#districtLine").is_hidden()
+    p.click("#district")
+    assert p.locator("#districtLine").is_visible() and p.locator("#coastline").is_hidden()
+    p.click("#coast")
+    p.wait_for_selector("#coastline")
+    p.locator("#model").press("ArrowLeft")
+    p.locator("#model").press("ArrowDown")
+    p.wait_for_function("""() => {
+        if(request || motion || !district || !coast || projection.u===1)return false;
+        return [[M.kueste,'outline'],[M.grenze,'districtOutline']].every(([lines,id])=>{
+            const transform=$(id).transform.baseVal;
+            if(!transform.numberOfItems)return false;
+            const m=transform.consolidate().matrix;
+            return lines.every(path=>path.every(([x,y])=>{
+                const [a,b]=projection.at(x,y,terrain?0:M.meer*elevation);
+                const q=new DOMPoint(x,y).matrixTransform(m);
+                return Math.hypot(a-q.x,b-q.y)<.001;
+            }));
+        });
+    }""")
+    assert p.evaluate("terrain") == terrain
+    assert p.evaluate("""() => {
+        const d=$('outline').firstElementChild.getAttribute('d');
+        const b=$('districtOutline').firstElementChild.getAttribute('d');
+        return M.grenze.length>0 && M.grenze.every(ring=>ring.length>3 &&
+            ring[0].every((v,i)=>v===ring.at(-1)[i]) &&
+            ring.every(([x,y])=>0<=x && x<=240 && 0<=y && y<=160)) &&
+            b.split('M').length===M.grenze.length+1 && b!==d &&
+            M.kueste.length>0 && !/[zZ]/.test(d) && d.split('M').length===M.kueste.length+1;
+    }""")
+    p.click("#district")
+    assert p.locator("#districtLine").is_hidden() and p.locator("#coastline").is_visible()
+    p.click("#in")
+    assert p.locator("#coastline").is_visible()
+    p.click("#home")
+    assert p.locator("#coastline").is_hidden()
+
+
 def gelaende(p, stufe):
     p.click("#terrain")
     p.wait_for_selector("#terrainInfo")
     assert p.locator("#layers").is_hidden()
     assert p.locator("#heading").inner_text() == "Orte entdecken"
-    assert p.evaluate("factor") == 160 / stufe
-    if stufe < 160:
-        assert p.locator("#strongScale").get_attribute("aria-pressed") == "true"
-        p.click("#trueScale")
-    assert p.locator("#trueScale").get_attribute("aria-pressed") == "true"
-    assert p.evaluate("M.meter == 400 && M.meer == 3 && factor == 1")
+    assert stufe == 160
+    assert p.locator("#modeToggle,#trueScale,#strongScale").count() == 0
+    assert "50.000" in p.inner_text("#ratio")
+    assert p.evaluate("M.meter===400 && M.meer===3")
     assert p.evaluate("""() => {
         const footprint = new Set();
         for(const [x,y,z,w,d] of parts){
@@ -132,38 +170,16 @@ def gelaende(p, stufe):
         }
         // Drehung und Neigung erhalten die Länge pro horizontaler Einheit.
         // Ein vertikaler Unterschied von 400 m ist genau eine Einheit hoch.
-        const v=project(),[a,b]=v.at(0,0,0),[x,y]=v.at(v.c,-v.s,0),[u,t]=v.at(0,0,400/M.meter*factor);
+        const v=project(),[a,b]=v.at(0,0,0),[x,y]=v.at(v.c,-v.s,0),[u,t]=v.at(0,0,400/M.meter);
         const cells=new Set(M.relief.map(([i,j])=>j*W+i));
-        return footprint.size===80*88 && M.relief.length===cells.size &&
-          [...cells].every(c=>footprint.has(c) && c<80*80)
+        return footprint.size===240*168 && M.relief.length===cells.size &&
+          [...cells].every(c=>footprint.has(c) && c<240*160)
           && Math.abs(x-a-v.k)<1e-8 && Math.abs(y-b)<1e-8 && Math.abs(u-a)<1e-8
           && Math.abs(b-t-v.t*v.k)<1e-8;
     }""")
-    # Offene Ufer dürfen an den Kartenrändern nicht durch Geraden geschlossen werden.
-    assert p.evaluate("""() => {
-        const d=$('outline').firstElementChild.getAttribute('d');
-        return M.kueste.some(line=>line[0].some((v,i)=>v!==line.at(-1)[i])) &&
-          !/[zZ]/.test(d) && d.split('M').length===M.kueste.length+1;
-    }""")
-    # Küstenumriss auf Meereshöhe, auch bei schrägem Blick und nach Drehung.
-    p.click("#coast")
-    p.locator("#model").press("ArrowLeft")
-    p.wait_for_function("""() => {
-        if(!$('outline').transform.baseVal.numberOfItems)return false;
-        const m=$('outline').transform.baseVal.consolidate().matrix;
-        return coast && projection.u<1 && M.kueste.every(path=>path.every(([x,y])=>{
-            const [a,b]=projection.at(x,y,0);
-            const q=new DOMPoint(x,y).matrixTransform(m);
-            return Math.hypot(a-q.x,b-q.y)<.001;
-        }));
-    }""")
-    if stufe < 160:
-        p.click("#strongScale")
-        assert p.evaluate("factor === M.faktor && coast")
-        p.click("#trueScale")
-        assert p.evaluate("factor === 1 && coast")
+    grenzlinien(p, True)
     gipfel = p.evaluate("M.gipfel")
-    assert {"Crown Mountain", "Mount Seymour"} <= {g["name"] for g in gipfel}
+    assert {"Crown Mountain", "Mount Seymour", "Grouse Mountain", "Middle Finger"} <= {g["name"] for g in gipfel}
     assert p.locator("#peaks button").count() == len(gipfel)
     for g in gipfel:
         name = g["name"]
@@ -175,19 +191,32 @@ def gelaende(p, stufe):
         assert name in p.inner_text("#piece")
         assert f"{deutsch(int(m))} m" in p.inner_text("#piece")
         assert f"{deutsch(int((z - 3) * stufe))} m" in p.inner_text("#dims")
-        # In der Draufsicht einen Punkt per echtem Klick auflösen.
-        p.click("#top")
-        p.wait_for_function("projection.u===1 && !motion")
-        p.wait_for_function("hitSurfaces.length>0")
-        p.wait_for_function("Math.abs(projection.x-W/2)<1e-5")
-        p.locator("#model").click()
-        assert p.evaluate("probe !== null && probe[4]>=0")
-        p.click("#detail")
-        assert p.locator("#probe").is_hidden()
+    # Bei der Draufsicht gezielt eine Landzelle unter freiem Bildschirm auswählen.
+    # Der Mittelpunkt des Rechtecks kann Wasser sein.
+    p.click("#detail")
+    p.click("#top")
+    p.wait_for_function("!request && projection.u===1 && !motion && hitSurfaces.length>0")
+    x, y, a, b = p.evaluate("""() => {
+        const v=projection,land=new Set(M.relief.map(([x,y])=>y*W+x));
+        for(const [x,y] of M.relief){
+            const [u,t]=v.at(x+.5,y+.5,0);
+            if(Math.abs(u-v.w/2)>v.w*.15 || Math.abs(t-v.h/2)>v.h*.15)continue;
+            if([-1,0,1].every(dx=>[-1,0,1].every(dy=>land.has((y+dy)*W+x+dx))))
+                return [Math.floor(u),Math.floor(t),x,y];
+        }
+    }""")
+    # DOM-Ereignisse sind auf ganze CSS-Pixel gerundet. Bei weitem Zoom
+    # kann die angetippte Noppe einen Nachbarn treffen.
+    p.locator("#model").click(position={"x": x+.5, "y": y+.5})
+    assert p.evaluate("probe !== null && probe[4]>=0")
+    i, j = p.evaluate("probe.slice(0,2)")
+    assert abs(i-a) <= 1 and abs(j-b) <= 1
+    p.click("#detail")
+    assert p.locator("#probe").is_hidden()
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
     p.click("#terrain")
     assert p.locator("#terrainInfo").is_hidden() and p.locator("#layer").is_visible()
-    assert p.evaluate("!terrain && !coast && visible.length===M.teile.length")
+    assert p.evaluate("!terrain && !coast && !district && visible.length===M.teile.length")
 
 
 def gesamtmodell(p, seiten, steine):
@@ -264,9 +293,9 @@ def teste(browser, pfad, mobil):
     p.on("console", lambda m: fehler.append(m.text) if m.type == "error" else None)
     p.on("request", lambda r: fehler.append(r.url) if r.url.startswith("http") else None)
     p.goto(pfad.as_uri())
-    assert p.locator("h1").is_visible() and p.inner_text("h1") == "Vancouver"
-    assert (breite, tiefe) == (80, 88)
-    assert p.evaluate("W===80 && D===88")
+    assert p.locator("h1").is_visible() and p.inner_text("h1") == "Metro Vancouver"
+    assert (breite, tiefe) == (240, 168)
+    assert p.evaluate("W===240 && D===168")
     assert "BRITISH COLUMBIA" in p.inner_text(".eyebrow").upper()
     assert p.locator("#places button").count() == p.evaluate("M.orte.length")
     assert set(p.evaluate("M.fliesen")) == fliesen
@@ -275,20 +304,16 @@ def teste(browser, pfad, mobil):
     # Der rechteckige Sockel füllt alle vier Ecken einschließlich der Schriftleiste.
     assert p.eval_on_selector(
         "#shadow",
-        """path => [[.5,.5],[79.5,.5],[79.5,87.5],[.5,87.5]].every(
+        """path => [[.5,.5],[239.5,.5],[239.5,167.5],[.5,167.5]].every(
             ([x,y])=>path.isPointInFill(new DOMPoint(x,y))) &&
-            !path.isPointInFill(new DOMPoint(80.5,87.5))""",
+            !path.isPointInFill(new DOMPoint(240.5,167.5))""",
     )
     assert p.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    p.click("#coast")
-    p.click("#in")
-    assert p.locator("#coastline").is_visible()
-    p.click("#home")
-    assert p.locator("#coastline").is_hidden()
+    grenzlinien(p, False)
     stufe = plan["massstab"]["meter_pro_platte"]
-    assert p.evaluate("M.stufe") == stufe
-    assert p.locator(".faktorwahl a").count() == 3
-    assert p.inner_text('.faktorwahl [aria-current]') == f"{160 / stufe:g}×".replace(".", ",")
+    assert p.evaluate("M.stufe") == stufe == 160
+    assert p.locator(".faktorwahl").count() == 0
+    assert "50.000" in p.inner_text(".scaleInfo")
     gelaende(p, stufe)
     bauwerke(p, seiten)
     p.locator("#places button").filter(has_text="Brockton Point").click()
@@ -314,8 +339,9 @@ def teste(browser, pfad, mobil):
     p.eval_on_selector(
         "#step", "(el,s)=>{el.value=s;el.dispatchEvent(new Event('input'))}", schritt
     )
-    assert "VANCOUVER" in p.inner_text("#buildhint")
+    assert "METRO VANCOUVER" in p.inner_text("#buildhint")
     p.locator("#materials button").filter(has_text=fliese).first.click()
+    p.wait_for_function("!request && !motion && Math.abs(projection.k - project().k)<1e-8")
     p.click("#model")
     assert "Fliese" in p.inner_text("#piece") and fliese in p.inner_text("#piece")
     assert f"Schritt {schritt}" in p.inner_text("#dims")
@@ -382,12 +408,15 @@ def teste(browser, pfad, mobil):
     assert p.locator("#layer").input_value() == str(lagen)
     p.click("#about")
     assert p.locator('#info > p > a[href="https://esa-worldcover.org/en"]').is_visible()
-    assert "32 × 32 km" in p.inner_text("#dimensions")
-    assert "64 × 70,4 cm" in p.inner_text("#dimensions")
+    assert "96 × 64 km" in p.inner_text("#dimensions")
+    assert "192 × 134,4 cm" in p.inner_text("#dimensions")
+    assert "Open Government Licence" in p.inner_text("#info")
     assert "ESA WorldCover project 2021" in p.inner_text("#source")
     assert "Copernicus WorldDEM-30" in p.inner_text("#source")
     with tempfile.TemporaryDirectory() as d:
-        for id, name in [("csv", "pick-a-brick.csv"), ("ldr", "vancouver.ldr")]:
+        files = sorted(q.name for q in pfad.parent.glob("pick-a-brick*.csv"))
+        assert len(files) == 2 and p.locator("#downloads a").count() == len(files)+1
+        for id, name in [(f"csv{i}", name) for i, name in enumerate(files)] + [("ldr", "vancouver.ldr")]:
             with p.expect_download() as ev:
                 p.click("#" + id)
             ziel = Path(d) / name
