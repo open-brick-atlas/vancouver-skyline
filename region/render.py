@@ -1,5 +1,6 @@
 r"""Zwei Ansichten des maßstäblichen Modells mit Blender 4.3 und Cycles.
 
+Zum Rendern muss der Ausgabepfad ausgabe/region noch frei sein.
 python3 region/bauen.py ausgabe/region
 blender -b -t 4 --factory-startup --python-exit-code 1 -P region/render.py -- ausgabe/region/ansicht.json region/bilder/1x-insel.jpg --breite 1800 --samples 14 --winkel 50 --azimut 6
 blender -b -t 4 --factory-startup --python-exit-code 1 -P region/render.py -- ausgabe/region/ansicht.json region/bilder/1x-detail.jpg --breite 1500 --samples 18 --detail

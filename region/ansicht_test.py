@@ -289,6 +289,8 @@ def teste(browser, pfad, mobil):
     p = browser.new_page(
         viewport={"width": 390 if mobil else 1360, "height": 870}, reduced_motion="reduce"
     )
+    # Der Software-Renderer bearbeitet beim Drehen bis zu 12.857 Teile.
+    p.set_default_timeout(90000)
     p.on("pageerror", lambda e: fehler.append(str(e)))
     p.on("console", lambda m: fehler.append(m.text) if m.type == "error" else None)
     p.on("request", lambda r: fehler.append(r.url) if r.url.startswith("http") else None)

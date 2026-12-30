@@ -8,7 +8,7 @@
 
 ## Geodaten
 
-[Gebietsgrenze der Provinz British Columbia](region/GRENZE.md) · [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61)
+[Gebietsgrenze der Provinz British Columbia](https://github.com/open-brick-atlas/vancouver-skyline/blob/main/region/GRENZE.md) · [Open Government Licence – British Columbia](https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61)
 
 Contains information licensed under the Open Government Licence – British Columbia.
 

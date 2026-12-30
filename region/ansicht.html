@@ -608,6 +608,7 @@ function webgl(gl){
     in vec3 pos, normal, albedo;
     uniform vec4 rotation;
     uniform int material;
+    uniform bool studDetail;
     uniform highp sampler2D hills;
     out vec4 pixel;
     float heightAt(vec2 xy){
@@ -637,6 +638,11 @@ function webgl(gl){
         vec2 uv=fract(pos.xy)-.5;
         float contact=1.-smoothstep(.25,.45,length(uv-vec2(.085,.06)));
         lighting*=1.-.28*contact;
+        // In der Übersicht die nur wenige Pixel breiten Noppen im Shader schattieren.
+        if(!studDetail){
+          float disc=1.-smoothstep(.21,.33,length(uv));
+          lighting=mix(lighting,1.10-.46*dot(uv,vec2(.72,.51)),disc);
+        }
       }
       vec3 base=albedo*lighting+vec3(.011,.013,.017)+(material==2?.25:.16)*shine+.038*rim;
       pixel=vec4(base*(1.-shadow),1.);
@@ -645,7 +651,7 @@ function webgl(gl){
   if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
   gl.useProgram(program);
   const uniform=name=>gl.getUniformLocation(program,name);
-  const rot=uniform('rotation'),center=uniform('target'),scale=uniform('scale'),material=uniform('material');
+  const detail=uniform('studDetail'),rot=uniform('rotation'),center=uniform('target'),scale=uniform('scale'),material=uniform('material');
   gl.enable(gl.DEPTH_TEST);
   gl.clearColor(0,0,0,0);
   const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
@@ -722,6 +728,10 @@ function webgl(gl){
       gl.uniform4f(rot,v.c,v.s,v.t,v.u);
       gl.uniform3f(center,v.x,v.y,v.z);
       gl.uniform2f(scale,2*v.k/v.w,2*v.k/v.h);
+      const studDetail=v.k>=12;
+      gl.uniform1i(detail,studDetail?1:0);
+      boxes.draw(0);flat.draw(2);
+      if(!studDetail)return;
       // Bei Nahansichten außerhalb des Bilds liegende Noppen schon vor der Projektion auslassen.
       if(view.zoom>1.4||manual&&chapterAt(+step.value)){
         const crop=[];
@@ -734,7 +744,7 @@ function webgl(gl){
       }else if(filtered){
         knobs.update(allButtons);filtered=false;
       }
-      boxes.draw(0);flat.draw(2);if(v.k>=2.1)knobs.draw(1);
+      knobs.draw(1);
     }
   };
 }
@@ -859,7 +869,7 @@ function render(now){
   }
   if(geometryDirty){footprint();renderer.update();geometryDirty=false}
   const v=projection=project();
-  const ratio=Math.min(2.2,Math.max(1.35,devicePixelRatio||1),Math.sqrt(3.2e6/(v.w*v.h)));
+  const ratio=Math.min(2.2,Math.max(1,devicePixelRatio||1),Math.sqrt(3.2e6/(v.w*v.h)));
   const width=Math.round(v.w*ratio),h=Math.round(v.h*ratio);
   if(canvas.width!==width||canvas.height!==h){canvas.width=width;canvas.height=h}
   if(engine.width!==width||engine.height!==h){engine.width=width;engine.height=h}

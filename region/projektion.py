@@ -1,4 +1,4 @@
-"""Prüft die WGS-84-Koordinaten und berechnet die Anker vor der Rasterung."""
+"""Prüft die Gipfelzellen und projiziert die WGS-84-Referenzpunkte der Bauwerke."""
 
 import argparse
 import json

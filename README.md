@@ -28,7 +28,7 @@ Das [Gesamtmodell](https://open-brick-atlas.github.io/vancouver-skyline/modell/1
 
 ## Lokal nachbauen und prüfen
 
-Python 3.12 oder 3.13, ein leeres Zielverzeichnis und die in der [CI](.github/workflows/modell.yml) festgelegte Version des Toolsets verwenden. Die sechs GeoTIFFs werden nur zur [Rekonstruktion des Rasters](region/GEO.md) gebraucht.
+Python 3.12 oder 3.13, ein noch nicht vorhandenes Zielverzeichnis `_site` und die in der [CI](.github/workflows/modell.yml) festgelegte Version des Toolsets verwenden. Die sechs GeoTIFFs werden nur zur [Rekonstruktion des Rasters](region/GEO.md) gebraucht.
 
 ```sh
 python3 -m venv .venv
